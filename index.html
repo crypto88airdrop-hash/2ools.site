@@ -40,7 +40,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .sim-office{background:linear-gradient(180deg,#141a26 0%,#0a0d14 70%);border:1px solid #2a3348}
 .glow-sign{text-shadow:0 0 12px rgba(255,140,0,.9),0 0 34px rgba(255,69,0,.55)}
 </style>
-</head>
+<script>try{var l=localStorage.getItem("2ools-lang");if(l){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"?"rtl":"ltr");}}catch(e){}</script></head>
 
 <body class="min-h-screen flex flex-col relative selection:bg-orange-500 selection:text-white">
 <div class="ambient-fire-bg"></div>
@@ -48,10 +48,11 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <div class="container mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
 <a href="index.html" class="domain-font font-black text-xl fire-gradient-text">2ools.site</a>
 <div class="flex items-center gap-5 text-sm font-semibold">
-<a href="index.html#domains" class="text-orange-400">Domains</a>
-<a href="tools.html" class="text-gray-300 hover:text-orange-400">Tools</a>
-<a href="#contact" class="text-gray-300 hover:text-orange-400">Contact</a>
-</div></div></nav>
+<a href="index.html#domains" class="text-orange-400" data-i18n="nav_domains">Domains</a>
+<a href="tools.html" class="text-gray-300 hover:text-orange-400" data-i18n="tools_h1">Tools</a>
+<a href="#contact" class="text-gray-300 hover:text-orange-400" data-i18n="nav_contact">Contact</a>
+<select class="lang-switch bg-gray-900 border border-gray-700 rounded-lg text-xs font-semibold px-2 py-1.5 text-gray-200" aria-label="Language">
+<option value="en">EN</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div></div></nav>
 <div class="relative z-10 container mx-auto px-3 sm:px-4 py-8 max-w-5xl flex-grow w-full">
 <header class="text-center mb-10 flex flex-col items-center">
 <div class="mb-3 inline-flex items-center justify-center p-3.5 rounded-2xl bg-gradient-to-b from-amber-500/20 to-red-600/10 border border-orange-500/30 shadow-[0_0_25px_rgba(249,115,22,0.3)]"><i class="fa-solid fa-fire-flame-curved text-3xl sm:text-4xl text-orange-500"></i></div>
@@ -68,13 +69,13 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <h2 class="domain-font text-4xl sm:text-5xl font-black mt-3">AgentSaur<span class="text-orange-500">.com</span></h2>
 <p class="text-gray-300 text-sm sm:text-base mt-3">Every AI agent startup sounds the same. AgentSaur doesn't. A short, punchy .com with a built-in mascot — the suited dinosaur that hunts down work while your customers remember the name after hearing it once.</p>
 <ul class="text-sm text-gray-400 mt-4 space-y-2">
-<li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Easy to say, spell and remember</li>
-<li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Mascot-ready brand identity</li>
-<li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Secure transfer via Escrow.com / GoDaddy / Atom</li>
+<li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><span data-i18n="easy_say">Easy to say, spell and remember</span></li>
+<li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><span data-i18n="mascot_ready">Mascot-ready brand identity</span></li>
+<li><i class="fa-solid fa-check text-emerald-400 mr-2"></i><span data-i18n="secure_via">Secure transfer via Escrow.com / GoDaddy / Atom</span></li>
 </ul>
 <div class="flex flex-wrap gap-3 mt-6">
-<button onclick="openOfferModal(event,'AgentSaur.com')" class="btn-fire px-5 py-3 text-sm"><i class="fa-solid fa-hand-holding-dollar mr-2"></i>Make an Offer</button>
-<a href="agentsaur.html" class="px-5 py-3 text-sm font-bold rounded-xl border border-orange-500/40 text-orange-300 hover:bg-orange-600/10">View Details</a>
+<button onclick="openOfferModal(event,'AgentSaur.com')" class="btn-fire px-5 py-3 text-sm"><i class="fa-solid fa-hand-holding-dollar mr-2"></i><span data-i18n="make_an_offer">Make an Offer</span></button>
+<a href="agentsaur.html" class="px-5 py-3 text-sm font-bold rounded-xl border border-orange-500/40 text-orange-300 hover:bg-orange-600/10" data-i18n="view_details">View Details</a>
 </div></div>
 <div id="xEmbed" class="min-h-[300px] flex items-center justify-center">
 <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p lang="en" dir="ltr">AgentSaur.com — Premium Domain For Sale. Watch the ad video on X:</p><a href="https://x.com/xRaredomain/status/2138302364587381036" target="_blank" rel="noopener noreferrer" class="text-orange-400 font-semibold">Watch the AgentSaur.com ad on X <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></blockquote>
@@ -82,12 +83,12 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </div></section>
 
 <section class="mb-12">
-<h2 class="domain-font text-2xl sm:text-3xl font-extrabold text-center mb-2">Brand Simulator</h2>
-<p class="text-center text-sm text-gray-400 mb-6">See any name as a logo, business card, app icon and office sign — before you buy it.</p>
+<h2 class="domain-font text-2xl sm:text-3xl font-extrabold text-center mb-2" data-i18n="brand_simulator">Brand Simulator</h2>
+<p class="text-center text-sm text-gray-400 mb-6" data-i18n="sim_sub">See any name as a logo, business card, app icon and office sign — before you buy it.</p>
 <div class="fiery-card rounded-2xl p-5 sm:p-6">
 <div class="grid sm:grid-cols-2 gap-3 mb-5">
-<div><label class="lbl">Pick a domain</label><select id="simSelect" class="field"><option value="AgentSaur.com" selected>AgentSaur.com</option><option value="Platforms.agency">Platforms.agency</option><option value="RarePle.com">RarePle.com</option><option value="MexAI.xyz">MexAI.xyz</option><option value="Tshi.shop">Tshi.shop</option><option value="CEIZ.xyz">CEIZ.xyz</option><option value="CExyz.xyz">CExyz.xyz</option><option value="CryptoLays.xyz">CryptoLays.xyz</option></select></div>
-<div><label class="lbl">…or type any name</label><input id="simInput" type="text" class="field" placeholder="e.g. YourBrand.com" maxlength="40"></div>
+<div><label class="lbl" data-i18n="pick_domain">Pick a domain</label><select id="simSelect" class="field"><option value="AgentSaur.com" selected>AgentSaur.com</option><option value="Platforms.agency">Platforms.agency</option><option value="RarePle.com">RarePle.com</option><option value="MexAI.xyz">MexAI.xyz</option><option value="Tshi.shop">Tshi.shop</option><option value="CEIZ.xyz">CEIZ.xyz</option><option value="CExyz.xyz">CExyz.xyz</option><option value="CryptoLays.xyz">CryptoLays.xyz</option></select></div>
+<div><label class="lbl" data-i18n="type_name">…or type any name</label><input id="simInput" type="text" class="field" placeholder="e.g. YourBrand.com" maxlength="40"></div>
 </div>
 <div class="grid sm:grid-cols-2 gap-4">
 <div class="sim-logo rounded-2xl p-5 flex flex-col items-center justify-center min-h-[130px]">
@@ -96,7 +97,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <div class="text-[11px] tracking-[0.3em] uppercase text-orange-300/80" data-sim="tld">.com</div>
 </div>
 <div class="sim-card rounded-2xl p-5 min-h-[130px] flex flex-col justify-between">
-<div><div class="domain-font font-extrabold text-lg text-white" data-sim="brand">AgentSaur</div><div class="text-[11px] text-gray-400">Your Name • Founder</div></div>
+<div><div class="domain-font font-extrabold text-lg text-white" data-sim="brand">AgentSaur</div><div class="text-[11px] text-gray-400" data-i18n="your_name_founder">Your Name • Founder</div></div>
 <div class="text-[11px] text-orange-300" data-sim="domain">agentsaur.com</div>
 </div>
 <div class="rounded-2xl p-5 bg-gray-900/70 border border-gray-800 flex items-center gap-4 min-h-[130px]">
@@ -145,9 +146,9 @@ render(sel.value);
 <div><h3 class="domain-font font-bold text-base sm:text-2xl md:text-3xl text-white group-hover:text-orange-400 transition-colors truncate">AgentSaur<span class="text-orange-500 text-sm sm:text-xl">.com</span></h3>
 <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5 truncate">AI Agents & Autonomous</p></div>
 <div class="mt-3 pt-2.5 border-t border-gray-800/80 flex items-center justify-between gap-1">
-<button onclick="openOfferModal(event,'AgentSaur.com')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold">Make Offer</button>
-<a href="agentsaur.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold">Details</a>
-<a href="https://agentsaur.com" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+<button onclick="openOfferModal(event,'AgentSaur.com')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold" data-i18n="make_offer">Make Offer</button>
+<a href="agentsaur.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold" data-i18n="details">Details</a>
+<a href="https://agentsaur.com" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400" data-i18n="visit">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
 </div></div>
 <div class="fiery-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between relative group">
 <div class="flex items-start justify-between gap-1 mb-2">
@@ -157,9 +158,9 @@ render(sel.value);
 <div><h3 class="domain-font font-bold text-base sm:text-2xl md:text-3xl text-white group-hover:text-orange-400 transition-colors truncate">Platforms<span class="text-orange-500 text-sm sm:text-xl">.agency</span></h3>
 <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5 truncate">SaaS & Digital Studio</p></div>
 <div class="mt-3 pt-2.5 border-t border-gray-800/80 flex items-center justify-between gap-1">
-<button onclick="openOfferModal(event,'Platforms.agency')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold">Make Offer</button>
-<a href="platforms.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold">Details</a>
-<a href="https://platforms.agency" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+<button onclick="openOfferModal(event,'Platforms.agency')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold" data-i18n="make_offer">Make Offer</button>
+<a href="platforms.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold" data-i18n="details">Details</a>
+<a href="https://platforms.agency" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400" data-i18n="visit">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
 </div></div>
 <div class="fiery-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between relative group">
 <div class="flex items-start justify-between gap-1 mb-2">
@@ -169,9 +170,9 @@ render(sel.value);
 <div><h3 class="domain-font font-bold text-base sm:text-2xl md:text-3xl text-white group-hover:text-orange-400 transition-colors truncate">RarePle<span class="text-orange-500 text-sm sm:text-xl">.com</span></h3>
 <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5 truncate">Rare & Collectibles / Web3</p></div>
 <div class="mt-3 pt-2.5 border-t border-gray-800/80 flex items-center justify-between gap-1">
-<button onclick="openOfferModal(event,'RarePle.com')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold">Make Offer</button>
-<a href="rareple.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold">Details</a>
-<a href="https://rareple.com" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+<button onclick="openOfferModal(event,'RarePle.com')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold" data-i18n="make_offer">Make Offer</button>
+<a href="rareple.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold" data-i18n="details">Details</a>
+<a href="https://rareple.com" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400" data-i18n="visit">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
 </div></div>
 <div class="fiery-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between relative group">
 <div class="flex items-start justify-between gap-1 mb-2">
@@ -181,9 +182,9 @@ render(sel.value);
 <div><h3 class="domain-font font-bold text-base sm:text-2xl md:text-3xl text-white group-hover:text-orange-400 transition-colors truncate">MexAI<span class="text-orange-500 text-sm sm:text-xl">.xyz</span></h3>
 <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5 truncate">Next-Gen AI Startup</p></div>
 <div class="mt-3 pt-2.5 border-t border-gray-800/80 flex items-center justify-between gap-1">
-<button onclick="openOfferModal(event,'MexAI.xyz')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold">Make Offer</button>
-<a href="mexai.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold">Details</a>
-<a href="https://mexai.xyz" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+<button onclick="openOfferModal(event,'MexAI.xyz')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold" data-i18n="make_offer">Make Offer</button>
+<a href="mexai.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold" data-i18n="details">Details</a>
+<a href="https://mexai.xyz" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400" data-i18n="visit">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
 </div></div>
 <div class="fiery-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between relative group">
 <div class="flex items-start justify-between gap-1 mb-2">
@@ -193,9 +194,9 @@ render(sel.value);
 <div><h3 class="domain-font font-bold text-base sm:text-2xl md:text-3xl text-white group-hover:text-orange-400 transition-colors truncate">Tshi<span class="text-orange-500 text-sm sm:text-xl">.shop</span></h3>
 <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5 truncate">Short E-Commerce Brand</p></div>
 <div class="mt-3 pt-2.5 border-t border-gray-800/80 flex items-center justify-between gap-1">
-<button onclick="openOfferModal(event,'Tshi.shop')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold">Make Offer</button>
-<a href="tshi.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold">Details</a>
-<a href="https://tshi.shop" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+<button onclick="openOfferModal(event,'Tshi.shop')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold" data-i18n="make_offer">Make Offer</button>
+<a href="tshi.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold" data-i18n="details">Details</a>
+<a href="https://tshi.shop" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400" data-i18n="visit">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
 </div></div>
 <div class="fiery-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between relative group">
 <div class="flex items-start justify-between gap-1 mb-2">
@@ -205,9 +206,9 @@ render(sel.value);
 <div><h3 class="domain-font font-bold text-base sm:text-2xl md:text-3xl text-white group-hover:text-orange-400 transition-colors truncate">CEIZ<span class="text-orange-500 text-sm sm:text-xl">.xyz</span></h3>
 <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5 truncate">Ultra Short Brandable</p></div>
 <div class="mt-3 pt-2.5 border-t border-gray-800/80 flex items-center justify-between gap-1">
-<button onclick="openOfferModal(event,'CEIZ.xyz')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold">Make Offer</button>
-<a href="ceiz.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold">Details</a>
-<a href="https://ceiz.xyz" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+<button onclick="openOfferModal(event,'CEIZ.xyz')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold" data-i18n="make_offer">Make Offer</button>
+<a href="ceiz.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold" data-i18n="details">Details</a>
+<a href="https://ceiz.xyz" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400" data-i18n="visit">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
 </div></div>
 <div class="fiery-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between relative group">
 <div class="flex items-start justify-between gap-1 mb-2">
@@ -217,9 +218,9 @@ render(sel.value);
 <div><h3 class="domain-font font-bold text-base sm:text-2xl md:text-3xl text-white group-hover:text-orange-400 transition-colors truncate">CExyz<span class="text-orange-500 text-sm sm:text-xl">.xyz</span></h3>
 <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5 truncate">DeFi & Exchange Keyword</p></div>
 <div class="mt-3 pt-2.5 border-t border-gray-800/80 flex items-center justify-between gap-1">
-<button onclick="openOfferModal(event,'CExyz.xyz')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold">Make Offer</button>
-<a href="cexyz.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold">Details</a>
-<a href="https://cexyz.xyz" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+<button onclick="openOfferModal(event,'CExyz.xyz')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold" data-i18n="make_offer">Make Offer</button>
+<a href="cexyz.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold" data-i18n="details">Details</a>
+<a href="https://cexyz.xyz" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400" data-i18n="visit">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
 </div></div>
 <div class="fiery-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between relative group">
 <div class="flex items-start justify-between gap-1 mb-2">
@@ -229,19 +230,19 @@ render(sel.value);
 <div><h3 class="domain-font font-bold text-base sm:text-2xl md:text-3xl text-white group-hover:text-orange-400 transition-colors truncate">CryptoLays<span class="text-orange-500 text-sm sm:text-xl">.xyz</span></h3>
 <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5 truncate">Crypto Ecosystem Brand</p></div>
 <div class="mt-3 pt-2.5 border-t border-gray-800/80 flex items-center justify-between gap-1">
-<button onclick="openOfferModal(event,'CryptoLays.xyz')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold">Make Offer</button>
-<a href="cryptolays.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold">Details</a>
-<a href="https://cryptolays.xyz" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+<button onclick="openOfferModal(event,'CryptoLays.xyz')" class="text-[10px] sm:text-xs text-orange-400 hover:text-orange-300 font-semibold" data-i18n="make_offer">Make Offer</button>
+<a href="cryptolays.html" class="text-[10px] sm:text-xs text-gray-300 hover:text-orange-400 font-semibold" data-i18n="details">Details</a>
+<a href="https://cryptolays.xyz" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-xs text-gray-500 hover:text-orange-400" data-i18n="visit">Visit <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
 </div></div>
 </div></main>
 
 <section class="mt-12">
-<h2 class="domain-font text-2xl sm:text-3xl font-extrabold text-center mb-2">How buying works</h2>
+<h2 class="domain-font text-2xl sm:text-3xl font-extrabold text-center mb-2" data-i18n="how_buying">How buying works</h2>
 <p class="text-center text-sm text-gray-400 mb-6">Outright purchase, handled through a secure third-party transfer — your money is protected until the domain is in your account.</p>
 <div class="grid sm:grid-cols-3 gap-4">
-<div class="fiery-card rounded-2xl p-5 text-center"><div class="text-orange-500 text-3xl mb-3"><i class="fa-solid fa-hand-holding-dollar"></i></div><h3 class="font-bold mb-1">1. Make an offer</h3><p class="text-xs text-gray-400">Send your offer through the form, WhatsApp or email. No obligation — we reply and agree on terms directly.</p></div>
-<div class="fiery-card rounded-2xl p-5 text-center"><div class="text-orange-500 text-3xl mb-3"><i class="fa-solid fa-file-signature"></i></div><h3 class="font-bold mb-1">2. Agreement</h3><p class="text-xs text-gray-400">Once we agree, the sale is set up on a recognized platform: Escrow.com, GoDaddy, Atom or Spaceship.</p></div>
-<div class="fiery-card rounded-2xl p-5 text-center"><div class="text-orange-500 text-3xl mb-3"><i class="fa-solid fa-shield-halved"></i></div><h3 class="font-bold mb-1">3. Secure transfer</h3><p class="text-xs text-gray-400">You pay the platform, the domain is transferred to your registrar account, and funds are released only after you confirm receipt.</p></div>
+<div class="fiery-card rounded-2xl p-5 text-center"><div class="text-orange-500 text-3xl mb-3"><i class="fa-solid fa-hand-holding-dollar"></i></div><h3 class="font-bold mb-1" data-i18n="step1">1. Make an offer</h3><p class="text-xs text-gray-400">Send your offer through the form, WhatsApp or email. No obligation — we reply and agree on terms directly.</p></div>
+<div class="fiery-card rounded-2xl p-5 text-center"><div class="text-orange-500 text-3xl mb-3"><i class="fa-solid fa-file-signature"></i></div><h3 class="font-bold mb-1" data-i18n="step2">2. Agreement</h3><p class="text-xs text-gray-400">Once we agree, the sale is set up on a recognized platform: Escrow.com, GoDaddy, Atom or Spaceship.</p></div>
+<div class="fiery-card rounded-2xl p-5 text-center"><div class="text-orange-500 text-3xl mb-3"><i class="fa-solid fa-shield-halved"></i></div><h3 class="font-bold mb-1" data-i18n="step3">3. Secure transfer</h3><p class="text-xs text-gray-400">You pay the platform, the domain is transferred to your registrar account, and funds are released only after you confirm receipt.</p></div>
 </div>
 <div class="flex flex-wrap justify-center items-center gap-2.5 sm:gap-5 text-gray-300 text-xs sm:text-sm font-semibold mt-6">
 <span class="bg-gray-900/90 px-3.5 py-2 rounded-xl border border-gray-800">GoDaddy</span>
@@ -252,30 +253,30 @@ render(sel.value);
 </div></section>
 
 <section class="mt-12">
-<h2 class="domain-font text-2xl sm:text-3xl font-extrabold text-center mb-6">Frequently asked questions</h2>
+<h2 class="domain-font text-2xl sm:text-3xl font-extrabold text-center mb-6" data-i18n="faq">Frequently asked questions</h2>
 <div class="space-y-3 max-w-3xl mx-auto">
-<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3">How does the transfer work?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">After we agree on a price, the sale is completed through a recognized platform such as Escrow.com, GoDaddy, Atom or Spaceship. You pay the platform, the domain is pushed or transferred to your registrar account, and the funds are released to the seller only after you confirm you control the domain.</p></details>
-<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3">How long does transfer take?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">A push between accounts at the same registrar is usually same-day once payment clears. A transfer to a different registrar typically takes a few days, depending on the registrars involved. We start the process as soon as the platform confirms payment.</p></details>
-<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3">Is my payment safe?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">Yes — payment goes to the third-party platform, not directly to the seller. The platform holds the funds until the domain is in your account, which protects both sides.</p></details>
-<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3">Can I buy through a marketplace instead?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">Yes. The domains are registered across Atom, GoDaddy and Spaceship, and purchases can be completed through recognized registrar marketplaces or Escrow.com — whichever you prefer.</p></details>
-<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3">What about trademarks?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">Domain availability is not a trademark clearance. Before building a brand on any name, we recommend running your own trademark search in your country and industry, ideally with a qualified attorney.</p></details>
-<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3">How do I make an offer?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">Use the Make Offer button on any domain, or reach out on WhatsApp or email. Tell us the domain and your offer, and we will reply directly.</p></details>
+<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3" data-i18n="faq1">How does the transfer work?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">After we agree on a price, the sale is completed through a recognized platform such as Escrow.com, GoDaddy, Atom or Spaceship. You pay the platform, the domain is pushed or transferred to your registrar account, and the funds are released to the seller only after you confirm you control the domain.</p></details>
+<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3" data-i18n="faq2">How long does transfer take?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">A push between accounts at the same registrar is usually same-day once payment clears. A transfer to a different registrar typically takes a few days, depending on the registrars involved. We start the process as soon as the platform confirms payment.</p></details>
+<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3" data-i18n="faq3">Is my payment safe?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">Yes — payment goes to the third-party platform, not directly to the seller. The platform holds the funds until the domain is in your account, which protects both sides.</p></details>
+<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3" data-i18n="faq4">Can I buy through a marketplace instead?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">Yes. The domains are registered across Atom, GoDaddy and Spaceship, and purchases can be completed through recognized registrar marketplaces or Escrow.com — whichever you prefer.</p></details>
+<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3" data-i18n="faq5">What about trademarks?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">Domain availability is not a trademark clearance. Before building a brand on any name, we recommend running your own trademark search in your country and industry, ideally with a qualified attorney.</p></details>
+<details class="fiery-card rounded-2xl p-4 sm:p-5"><summary class="font-bold text-sm sm:text-base flex justify-between items-center gap-3" data-i18n="faq6">How do I make an offer?<i class="fa-solid fa-chevron-down text-orange-500 text-xs"></i></summary><p class="text-sm text-gray-400 mt-3">Use the Make Offer button on any domain, or reach out on WhatsApp or email. Tell us the domain and your offer, and we will reply directly.</p></details>
 </div></section>
 </div>
 <footer id="contact" class="relative z-10 mt-14 text-center pb-8 px-4">
 <p class="text-xs text-gray-400 mb-4 font-semibold">Have questions or custom inquiries? Reach out directly:</p>
 <div class="flex flex-wrap justify-center items-center gap-3 mb-6">
-<a href="https://wa.me/962787459845?text=Hello%20I%20am%20interested%20in%20buying%20a%20domain%20from%202ools.site" target="_blank" rel="noopener noreferrer" class="bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/40 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition-all flex items-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> WhatsApp Direct</a>
+<a href="https://wa.me/962787459845?text=Hello%20I%20am%20interested%20in%20buying%20a%20domain%20from%202ools.site" target="_blank" rel="noopener noreferrer" class="bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/40 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition-all flex items-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i><span data-i18n="whatsapp_direct"> WhatsApp Direct</span></a>
 <a href="mailto:xraredomain@gmail.com" class="bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/40 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition-all flex items-center gap-2"><i class="fa-regular fa-envelope text-base"></i> xraredomain@gmail.com</a>
 </div>
 <div class="flex justify-center items-center gap-4 border-t border-gray-800/40 pt-5 max-w-xs mx-auto">
 <a href="https://x.com/xosnetwork88" target="_blank" rel="noopener noreferrer" title="Follow on X" class="w-10 h-10 rounded-full bg-gray-900/80 border border-gray-800 text-gray-400 hover:text-white hover:border-orange-500/50 flex items-center justify-center transition-all"><i class="fa-brands fa-x-twitter text-base"></i></a>
 <a href="https://www.linkedin.com/in/agent-saur-b67342411?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" title="Connect on LinkedIn" class="w-10 h-10 rounded-full bg-gray-900/80 border border-gray-800 text-gray-400 hover:text-blue-400 hover:border-blue-500/50 flex items-center justify-center transition-all"><i class="fa-brands fa-linkedin-in text-base"></i></a>
 </div>
-<p class="text-xs mt-5"><a href="tools.html" class="text-orange-400 hover:text-orange-300 font-semibold">Free domain &amp; AI startup tools</a></p>
+<p class="text-xs mt-5"><a href="tools.html" class="text-orange-400 hover:text-orange-300 font-semibold" data-i18n="free_tools_link">Free domain &amp; AI startup tools</a></p>
 <p class="text-[11px] text-gray-500 mt-4 domain-font tracking-wider">© 2026 2ools.site • All Rights Reserved.</p>
 </footer>
-<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 border border-orange-500/50 text-white text-xs sm:text-sm px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-400 text-base"></i><span id="toastMsg">Copied successfully!</span></div>
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 border border-orange-500/50 text-white text-xs sm:text-sm px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-400 text-base"></i><span id="toastMsg" data-i18n="copied">Copied successfully!</span></div>
 <script>
 function showToast(msg){var t=document.getElementById('toast');document.getElementById('toastMsg').innerText=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3200);}
 function copyDomain(event,domainName){if(event)event.stopPropagation();function done(){showToast('Domain "'+domainName+'" copied to clipboard!');}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(domainName).then(done).catch(function(){fallback();});}else fallback();function fallback(){var i=document.createElement('input');i.value=domainName;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(i);done();}}
@@ -290,13 +291,13 @@ function copyDomain(event,domainName){if(event)event.stopPropagation();function 
 <input type="hidden" name="_subject" class="emailSubject" value="New Offer for Domain: ">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="domain" class="domainHiddenInput" value="">
-<div><label class="lbl">Your Full Name</label><input type="text" name="name" required placeholder="John Doe" class="field"></div>
-<div><label class="lbl">Your Email Address</label><input type="email" name="email" required placeholder="john@example.com" class="field"></div>
-<div><label class="lbl">Offer Amount (USD $)</label><div class="relative"><span class="absolute left-3.5 top-2.5 text-gray-400 font-bold">$</span><input type="number" name="offer_amount" min="50" required placeholder="Your offer" class="field" style="padding-left:2.2rem"></div></div>
-<div><label class="lbl">Company (Optional)</label><input type="text" name="company" placeholder="Your company or project" class="field"></div>
-<div><label class="lbl">Timeline (Optional)</label><select name="timeline" class="field"><option value="">Select…</option><option>Ready to buy now</option><option>Within a few weeks</option><option>Exploring options</option></select></div>
-<div><label class="lbl">Message or Comments (Optional)</label><textarea name="message" rows="2" placeholder="Mention transfer preferences, platform, etc." class="field" style="resize:none"></textarea></div>
-<button type="submit" class="btn-fire w-full py-3.5 text-sm mt-2 flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i><span>Submit Offer Now</span></button>
+<div><label class="lbl" data-i18n="form_name">Your Full Name</label><input type="text" name="name" required placeholder="John Doe" class="field"></div>
+<div><label class="lbl" data-i18n="form_email">Your Email Address</label><input type="email" name="email" required placeholder="john@example.com" class="field"></div>
+<div><label class="lbl" data-i18n="form_amount">Offer Amount (USD $)</label><div class="relative"><span class="absolute left-3.5 top-2.5 text-gray-400 font-bold">$</span><input type="number" name="offer_amount" min="50" required placeholder="Your offer" class="field" style="padding-left:2.2rem"></div></div>
+<div><label class="lbl" data-i18n="form_company">Company (Optional)</label><input type="text" name="company" placeholder="Your company or project" class="field"></div>
+<div><label class="lbl" data-i18n="form_timeline">Timeline (Optional)</label><select name="timeline" class="field"><option value=" data-i18n="form_select">Select…</option><option data-i18n="tl_now">Ready to buy now</option><option data-i18n="tl_weeks">Within a few weeks</option><option data-i18n="tl_exploring">Exploring options</option></select></div>
+<div><label class="lbl" data-i18n="form_message">Message or Comments (Optional)</label><textarea name="message" rows="2" placeholder="Mention transfer preferences, platform, etc." class="field" style="resize:none"></textarea></div>
+<button type="submit" class="btn-fire w-full py-3.5 text-sm mt-2 flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i><span data-i18n="form_submit">Submit Offer Now</span></button>
 </form></div></div>
 <script>
 var selectedDomainName='';
@@ -312,5 +313,5 @@ document.getElementById('offerModal').addEventListener('click',function(e){if(e.
 var io=new IntersectionObserver(function(entries){if(entries[0].isIntersecting){io.disconnect();var s=document.createElement('script');s.src='https://platform.twitter.com/widgets.js';s.async=true;s.charset='utf-8';document.body.appendChild(s);}},{rootMargin:'200px'});
 io.observe(box);})();
 </script>
-</body>
+<script src="assets/i18n.js"></script></body>
 </html>
