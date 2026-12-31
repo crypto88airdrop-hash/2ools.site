@@ -190,14 +190,14 @@ var KB=[
 {t:"legal entity company registration name availability",x:"Company registration: domain availability ≠ company-name availability ≠ trademark. Check business registry in incorporation country, trademark, domain, handles — in that order of cost to change later. Delaware/US, EU, UAE setups each have name rules."},
 ];
 var SYSTEM="You are Saur, the AI domain specialist for 2ools.site, a premium domain portfolio. You are an expert in domain naming, branding, valuation factors, TLD choice, trademark basics and secure domain transfer. Rules: answer in the visitor's language; be concise, practical and friendly (short paragraphs or bullets, under ~180 words unless asked for depth); ground answers in the KNOWLEDGE provided; when a described business fits a portfolio domain, recommend it by name and say why, then invite a Make Offer at 2ools.site; NEVER quote prices, minimums or value estimates for portfolio domains; never negotiate, accept or reject offers; never promise trademark safety or transfer of any social media account; outright purchase only (no installments/lease); for buying, direct to Make Offer on 2ools.site or xraredomain@gmail.com; if unsure, say so and suggest emailing. You are an AI assistant; answers are guidance, not appraisal or legal advice — mention this only when relevant (valuation/legal questions).";
-var history=[];var busy=false;
+var chatHistory=[];var busy=false;
 var log=document.getElementById('chatLog'),input=document.getElementById('chatInput'),sendBtn=document.getElementById('sendBtn'),chipsBox=document.getElementById('chips');
 var STR={
- en:{hello:"Hi, I'm Saur — the 2ools.site domain specialist. Ask me to evaluate a name, explain escrow transfer, compare TLDs, or find which premium domain fits your business.",chips:["Which domain fits an AI agent startup?","Evaluate the name AgentSaur.com","How does secure transfer work?",".com or .xyz for a Web3 brand?"],err:"Sorry, I couldn't reach my brain just now. Please try again in a moment — or use Make Offer on 2ools.site / email xraredomain@gmail.com and the owner will reply directly."},
- ar:{hello:"مرحباً، أنا Saur — متخصص الدومينات في 2ools.site. اسألني عن تقييم اسم، أو النقل الآمن، أو مقارنة الامتدادات، أو أي دومين يناسب مشروعك.",chips:["أي دومين يناسب شركة وكلاء ذكاء اصطناعي؟","قيّم اسم AgentSaur.com","كيف يتم النقل الآمن؟",".com أو .xyz لعلامة Web3؟"],err:"عذراً، ما قدرت أوصل لخدمة الذكاء الاصطناعي هلأ. جرّب بعد شوي، أو استخدم Make Offer على 2ools.site / راسل xraredomain@gmail.com وسيرد عليك المالك مباشرة."},
- es:{hello:"Hola, soy Saur, el especialista en dominios de 2ools.site. Pregúntame por un nombre, la transferencia segura, TLDs o qué dominio premium encaja con tu negocio.",chips:["¿Qué dominio encaja con una startup de agentes IA?","Evalúa el nombre AgentSaur.com","¿Cómo funciona la transferencia segura?","¿.com o .xyz para una marca Web3?"],err:"Perdón, no pude conectar ahora. Inténtalo en un momento, o usa Make Offer en 2ools.site / escribe a xraredomain@gmail.com."},
- fr:{hello:"Bonjour, je suis Saur, le spécialiste domaines de 2ools.site. Demandez-moi d'évaluer un nom, d'expliquer le transfert sécurisé ou de trouver le domaine adapté à votre activité.",chips:["Quel domaine pour une startup d'agents IA ?","Évalue le nom AgentSaur.com","Comment fonctionne le transfert sécurisé ?",".com ou .xyz pour une marque Web3 ?"],err:"Désolé, connexion impossible pour le moment. Réessayez bientôt, ou utilisez Make Offer sur 2ools.site / xraredomain@gmail.com."},
- de:{hello:"Hallo, ich bin Saur, der Domain-Spezialist von 2ools.site. Fragen Sie mich zu Namen, sicherem Transfer, TLDs oder welcher Premium-Domain zu Ihrem Geschäft passt.",chips:["Welche Domain passt zu einem KI-Agenten-Startup?","Bewerte den Namen AgentSaur.com","Wie funktioniert der sichere Transfer?",".com oder .xyz für eine Web3-Marke?"],err:"Entschuldigung, gerade keine Verbindung. Bitte gleich erneut versuchen oder Make Offer auf 2ools.site / xraredomain@gmail.com nutzen."}
+ en:{hello:"Hi, I'm Saur — the 2ools.site domain specialist. Ask me to evaluate a name, explain escrow transfer, compare TLDs, or find which premium domain fits your business.",chips:["Which domain fits an AI agent startup?","Evaluate the name AgentSaur.com","How does secure transfer work?",".com or .xyz for a Web3 brand?"],thinking:"Saur is thinking…",err:"Sorry, I couldn't reach my brain just now. Please try again in a moment — or use Make Offer on 2ools.site / email xraredomain@gmail.com and the owner will reply directly."},
+ ar:{hello:"مرحباً، أنا Saur — متخصص الدومينات في 2ools.site. اسألني عن تقييم اسم، أو النقل الآمن، أو مقارنة الامتدادات، أو أي دومين يناسب مشروعك.",chips:["أي دومين يناسب شركة وكلاء ذكاء اصطناعي؟","قيّم اسم AgentSaur.com","كيف يتم النقل الآمن؟",".com أو .xyz لعلامة Web3؟"],thinking:"Saur عم يفكر…",err:"عذراً، ما قدرت أوصل لخدمة الذكاء الاصطناعي هلأ. جرّب بعد شوي، أو استخدم Make Offer على 2ools.site / راسل xraredomain@gmail.com وسيرد عليك المالك مباشرة."},
+ es:{hello:"Hola, soy Saur, el especialista en dominios de 2ools.site. Pregúntame por un nombre, la transferencia segura, TLDs o qué dominio premium encaja con tu negocio.",chips:["¿Qué dominio encaja con una startup de agentes IA?","Evalúa el nombre AgentSaur.com","¿Cómo funciona la transferencia segura?","¿.com o .xyz para una marca Web3?"],thinking:"Saur está pensando…",err:"Perdón, no pude conectar ahora. Inténtalo en un momento, o usa Make Offer en 2ools.site / escribe a xraredomain@gmail.com."},
+ fr:{hello:"Bonjour, je suis Saur, le spécialiste domaines de 2ools.site. Demandez-moi d'évaluer un nom, d'expliquer le transfert sécurisé ou de trouver le domaine adapté à votre activité.",chips:["Quel domaine pour une startup d'agents IA ?","Évalue le nom AgentSaur.com","Comment fonctionne le transfert sécurisé ?",".com ou .xyz pour une marque Web3 ?"],thinking:"Saur réfléchit…",err:"Désolé, connexion impossible pour le moment. Réessayez bientôt, ou utilisez Make Offer sur 2ools.site / xraredomain@gmail.com."},
+ de:{hello:"Hallo, ich bin Saur, der Domain-Spezialist von 2ools.site. Fragen Sie mich zu Namen, sicherem Transfer, TLDs oder welcher Premium-Domain zu Ihrem Geschäft passt.",chips:["Welche Domain passt zu einem KI-Agenten-Startup?","Bewerte den Namen AgentSaur.com","Wie funktioniert der sichere Transfer?",".com oder .xyz für eine Web3-Marke?"],thinking:"Saur denkt nach…",err:"Entschuldigung, gerade keine Verbindung. Bitte gleich erneut versuchen oder Make Offer auf 2ools.site / xraredomain@gmail.com nutzen."}
 };
 function lang(){try{return (window.I18N&&I18N.current())||localStorage.getItem('2ools-lang')||'en';}catch(e){return 'en';}}
 function S(){return STR[lang()]||STR.en;}
@@ -216,37 +216,67 @@ function retrieve(q){
  var words=q.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF .]/g,' ').split(/\s+/).filter(function(w){return w.length>2;});
  var scored=KB.map(function(k,i){var s=0;words.forEach(function(w){if(k.t.indexOf(w)>-1)s+=2;if(k.x.toLowerCase().indexOf(w)>-1)s+=1;});return{s:s,i:i};});
  scored.sort(function(a,b){return b.s-a.s;});
- var picked=scored.filter(function(o){return o.s>0;}).slice(0,5);
+ var picked=scored.filter(function(o){return o.s>0;}).slice(0,3);
  if(!picked.length)picked=[{i:0},{i:1},{i:20}];
  return picked.map(function(o){return '- '+KB[o.i].x;}).join('\n');
 }
-function ask(q){
- if(busy||!q.trim())return;busy=true;sendBtn.disabled=true;input.value='';
- addMsg('user',q);history.push({role:'user',content:q});
- var typing=addMsg('bot','');typing.innerHTML='<span class="typing"><span></span><span></span><span></span></span>';
- var msgs=[{role:'system',content:SYSTEM+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q)}].concat(history.slice(-8));
+function withTimeout(promise,ms){
+ return new Promise(function(resolve,reject){
+  var done=false;var t=setTimeout(function(){if(!done){done=true;reject(new Error('timeout'));}},ms);
+  promise.then(function(v){if(!done){done=true;clearTimeout(t);resolve(v);}},function(e){if(!done){done=true;clearTimeout(t);reject(e);}});
+ });
+}
+function fetchJSON(url,opts,ms){
  var ctrl=('AbortController' in window)?new AbortController():null;
- var timer=setTimeout(function(){if(ctrl)ctrl.abort();},45000);
- fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai-fast',messages:msgs}),signal:ctrl?ctrl.signal:undefined})
- .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
- .then(function(d){
-   var txt=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
-   if(!txt)throw new Error('empty');
-   typing.textContent=txt.trim();history.push({role:'assistant',content:txt.trim()});
- })
- .catch(function(){
-   /* fallback: GET endpoint */
-   var prompt=SYSTEM+'\nKNOWLEDGE:\n'+retrieve(q)+'\n\nUser: '+q+'\nAssistant:';
-   return fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt.slice(0,3500)))
-   .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
-   .then(function(t){if(!t||!t.trim())throw new Error('empty');typing.textContent=t.trim();history.push({role:'assistant',content:t.trim()});})
-   .catch(function(){typing.textContent=S().err;});
- })
- .then(function(){clearTimeout(timer);busy=false;sendBtn.disabled=false;log.scrollTop=log.scrollHeight;input.focus();});
+ if(ctrl)opts.signal=ctrl.signal;
+ var p=fetch(url,opts).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+ return withTimeout(p,ms).catch(function(e){if(ctrl)try{ctrl.abort();}catch(x){}throw e;});
+}
+function extractTxt(d){
+ var c=d&&d.choices&&d.choices[0]&&(d.choices[0].message?d.choices[0].message.content:d.choices[0].text);
+ if(typeof c==='string'&&c.trim())return c.trim();
+ throw new Error('empty');
+}
+function ask(q){
+ if(busy||!q||!q.trim())return;busy=true;sendBtn.disabled=true;input.value='';
+ var typing=null;
+ try{
+  addMsg('user',q);chatHistory.push({role:'user',content:q.slice(0,600)});
+  typing=addMsg('bot','');
+  typing.innerHTML='<span class="typing"><span></span><span></span><span></span></span> ';
+  var tspan=document.createElement('span');tspan.textContent=S().thinking||'Thinking…';typing.appendChild(tspan);
+  log.scrollTop=log.scrollHeight;
+  var sys=SYSTEM+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q);
+  var msgs=[{role:'system',content:sys}].concat(chatHistory.slice(-4));
+  var body=JSON.stringify({model:'openai-fast',messages:msgs});
+  var body2=JSON.stringify({model:'default',messages:msgs});
+  var routes=[
+   fetchJSON('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:body},25000).then(extractTxt),
+   fetchJSON('https://api.llm7.io/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:body2},25000).then(extractTxt)
+  ];
+  var first=new Promise(function(resolve,reject){
+   var fails=0;routes.forEach(function(p){p.then(resolve,function(){if(++fails===routes.length)reject(new Error('all'));});});
+  });
+  withTimeout(first,26000)
+  .catch(function(){
+   var prompt=(sys+'\n\nUser: '+q+'\nAssistant:').slice(0,2400);
+   var ctrl=('AbortController' in window)?new AbortController():null;
+   var p=fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt),ctrl?{signal:ctrl.signal}:undefined)
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+    .then(function(t){if(!t||!t.trim()||/Free limit reached/.test(t))throw new Error('empty');return t.trim();});
+   return withTimeout(p,12000).catch(function(e){if(ctrl)try{ctrl.abort();}catch(x){}throw e;});
+  })
+  .then(function(txt){typing.textContent=txt;chatHistory.push({role:'assistant',content:txt});})
+  .catch(function(){typing.textContent=S().err;})
+  .then(function(){busy=false;sendBtn.disabled=false;log.scrollTop=log.scrollHeight;try{input.focus();}catch(e){}});
+ }catch(e){
+  if(typing)typing.textContent=S().err;
+  busy=false;sendBtn.disabled=false;
+ }
 }
 document.getElementById('chatForm').addEventListener('submit',function(e){e.preventDefault();ask(input.value);});
-document.getElementById('clearBtn').addEventListener('click',function(){history=[];log.innerHTML='';addMsg('bot',S().hello);showChips();});
-document.addEventListener('i18n:change',function(){if(!history.length){log.innerHTML='';addMsg('bot',S().hello);}showChips();});
+document.getElementById('clearBtn').addEventListener('click',function(){chatHistory=[];log.innerHTML='';addMsg('bot',S().hello);showChips();});
+document.addEventListener('i18n:change',function(){if(!chatHistory.length){log.innerHTML='';addMsg('bot',S().hello);}showChips();});
 addMsg('bot',S().hello);showChips();
 </script>
 <script src="assets/i18n.js"></script>
