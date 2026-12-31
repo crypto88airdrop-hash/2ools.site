@@ -327,5 +327,6 @@ function showToast(msg){var t=document.getElementById('toast');document.getEleme
 function copyDomain(event,domainName){if(event)event.stopPropagation();function done(){showToast('"'+domainName+'" '+(window.I18N?I18N.t('copied to clipboard!'):'copied to clipboard!'));}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(domainName).then(done).catch(function(){fallback();});}else fallback();function fallback(){var i=document.createElement('input');i.value=domainName;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(i);done();}}
 </script>
 <script src="assets/i18n.js"></script><script src="assets/offer.js"></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "456a310e01fe40a4bebc1b378246973b"}'></script>
 </body>
 </html>
