@@ -326,5 +326,6 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 function showToast(msg){var t=document.getElementById('toast');document.getElementById('toastMsg').innerText=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3200);}
 function copyDomain(event,domainName){if(event)event.stopPropagation();function done(){showToast('"'+domainName+'" '+(window.I18N?I18N.t('copied to clipboard!'):'copied to clipboard!'));}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(domainName).then(done).catch(function(){fallback();});}else fallback();function fallback(){var i=document.createElement('input');i.value=domainName;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(i);done();}}
 </script>
-<script src="assets/i18n.js"></script></body>
+<script src="assets/i18n.js"></script><script src="assets/offer.js"></script>
+</body>
 </html>

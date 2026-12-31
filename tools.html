@@ -676,5 +676,6 @@ function compareDomains(){
 [['genKeyword',genNames],['radioInput',radioTest],['aiWhat',aiNames],['whoisInput',whoisLookup],['cmp1',compareDomains],['cmp2',compareDomains],['cmp3',compareDomains]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();pair[1]();}});});
 ['roiTeam','roiHours','roiCost','roiPct'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();roiCalc();}});});
 </script>
-<script src="assets/i18n.js"></script></body>
+<script src="assets/i18n.js"></script><script src="assets/offer.js"></script>
+</body>
 </html>
