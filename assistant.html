@@ -270,6 +270,7 @@ function liveContext(q){
  var dm=q.toLowerCase().match(/\b[a-z0-9-]+\.(com|net|org|io|ai|xyz|agency|shop|co|app|dev)\b/);
  if(dm)jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/lookup?domain='+encodeURIComponent(dm[0]),{method:'GET'},12000).then(function(d){return '\n\nLIVE DOMAIN LOOKUP (RDAP/DNS/Wayback/NameBio, cite sources, fetched '+d.fetchedAt+'): '+JSON.stringify(d).slice(0,2200);}).catch(function(){return '';}));
  if(/(أخبار|اخبار|news|شركات ناشئة|startup news|ترند|trend)/i.test(q))jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/news?q='+encodeURIComponent(/domain|دومين/i.test(q)?'domain names':'AI startup'),{method:'GET'},12000).then(function(d){return '\n\nLIVE NEWS from Hacker News (cite titles/dates): '+JSON.stringify(d.items).slice(0,1500);}).catch(function(){return '';}));
+ if(/(شركة|company|startup|من هو|ما هي|what is|who is|ابحث|search|google|لينكد|linkedin)/i.test(q))jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/search?q='+encodeURIComponent(q.slice(0,100)),{method:'GET'},12000).then(function(d){return d.sources&&d.sources.length?'\n\nWEB SEARCH RESULTS (DuckDuckGo/Wikipedia, cite sources): '+JSON.stringify(d.sources).slice(0,1800):'';}).catch(function(){return '';}));
  jobs.push(marketContext(q));
  return Promise.all(jobs).then(function(parts){return parts.join('');});
 }
