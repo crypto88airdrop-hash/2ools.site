@@ -199,6 +199,25 @@ var STR={
  fr:{hello:"Bonjour, je suis Saur, le spécialiste domaines de 2ools.site. Demandez-moi d'évaluer un nom, d'expliquer le transfert sécurisé ou de trouver le domaine adapté à votre activité.",chips:["Quel domaine pour une startup d'agents IA ?","Évalue le nom AgentSaur.com","Comment fonctionne le transfert sécurisé ?",".com ou .xyz pour une marque Web3 ?"],thinking:"Saur réfléchit…",err:"Désolé, connexion impossible pour le moment. Réessayez bientôt, ou utilisez Make Offer sur 2ools.site / xraredomain@gmail.com."},
  de:{hello:"Hallo, ich bin Saur, der Domain-Spezialist von 2ools.site. Fragen Sie mich zu Namen, sicherem Transfer, TLDs oder welcher Premium-Domain zu Ihrem Geschäft passt.",chips:["Welche Domain passt zu einem KI-Agenten-Startup?","Bewerte den Namen AgentSaur.com","Wie funktioniert der sichere Transfer?",".com oder .xyz für eine Web3-Marke?"],thinking:"Saur denkt nach…",err:"Entschuldigung, gerade keine Verbindung. Bitte gleich erneut versuchen oder Make Offer auf 2ools.site / xraredomain@gmail.com nutzen."}
 };
+STR.en.wait="I'm hitting the free AI limit right now — please wait about {s} and ask again, or use Make Offer on 2ools.site / email xraredomain@gmail.com.";
+STR.en.limit="I've reached the free AI limit for now. Please try again later, or use Make Offer on 2ools.site / email xraredomain@gmail.com and the owner will reply directly.";
+STR.ar.wait="وصلت لحد الذكاء الاصطناعي المجاني حالياً — استنى حوالي {s} واسأل مرة ثانية، أو استخدم Make Offer على 2ools.site / راسل xraredomain@gmail.com.";
+STR.ar.limit="وصلت لحد الذكاء الاصطناعي المجاني حالياً. جرّب بعد شوي، أو استخدم Make Offer على 2ools.site / راسل xraredomain@gmail.com وسيرد عليك المالك مباشرة.";
+STR.es.wait="He alcanzado el límite gratuito por ahora: espera {s} y pregunta de nuevo, o usa Make Offer en 2ools.site / xraredomain@gmail.com.";
+STR.es.limit="He alcanzado el límite gratuito por ahora. Inténtalo más tarde o usa Make Offer en 2ools.site / xraredomain@gmail.com.";
+STR.fr.wait="Limite gratuite atteinte pour le moment : attendez environ {s} puis réessayez, ou utilisez Make Offer sur 2ools.site / xraredomain@gmail.com.";
+STR.fr.limit="Limite gratuite atteinte pour le moment. Réessayez plus tard ou utilisez Make Offer sur 2ools.site / xraredomain@gmail.com.";
+STR.de.wait="Kostenloses Limit erreicht: Bitte etwa {s} warten und erneut fragen, oder Make Offer auf 2ools.site / xraredomain@gmail.com nutzen.";
+STR.de.limit="Kostenloses Limit erreicht. Bitte später erneut versuchen oder Make Offer auf 2ools.site / xraredomain@gmail.com nutzen.";
+var rateWait=0,rateLimited=false;
+function noteRate(r){
+ if(r.status===402||r.status===429){
+  rateLimited=true;
+  var ra=r.headers&&r.headers.get?r.headers.get('Retry-After'):null;
+  if(ra){var n=parseInt(ra,10);if(!isNaN(n)&&n>0)rateWait=Math.max(rateWait,Math.min(n,86400));
+   else{var d=Date.parse(ra);if(!isNaN(d))rateWait=Math.max(rateWait,Math.min(Math.ceil((d-Date.now())/1000),86400));}}
+ }
+}
 function lang(){try{return (window.I18N&&I18N.current())||localStorage.getItem('2ools-lang')||'en';}catch(e){return 'en';}}
 function S(){return STR[lang()]||STR.en;}
 function addMsg(role,text){
@@ -229,7 +248,7 @@ function withTimeout(promise,ms){
 function fetchJSON(url,opts,ms){
  var ctrl=('AbortController' in window)?new AbortController():null;
  if(ctrl)opts.signal=ctrl.signal;
- var p=fetch(url,opts).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+ var p=fetch(url,opts).then(function(r){if(!r.ok){noteRate(r);throw new Error(r.status);}return r.json();});
  return withTimeout(p,ms).catch(function(e){if(ctrl)try{ctrl.abort();}catch(x){}throw e;});
 }
 function extractTxt(d){
@@ -238,7 +257,7 @@ function extractTxt(d){
  throw new Error('empty');
 }
 function ask(q){
- if(busy||!q||!q.trim())return;busy=true;sendBtn.disabled=true;input.value='';
+ if(busy||!q||!q.trim())return;busy=true;sendBtn.disabled=true;input.value='';rateWait=0;rateLimited=false;
  var typing=null;
  try{
   addMsg('user',q);chatHistory.push({role:'user',content:q.slice(0,600)});
@@ -251,7 +270,7 @@ function ask(q){
   var body=JSON.stringify({model:'openai-fast',messages:msgs});
   var body2=JSON.stringify({model:'default',messages:msgs});
   var routes=[
-   fetchJSON('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:body},25000).then(extractTxt),
+   fetchJSON('https://text.pollinations.ai/openai?referrer=2ools.site',{method:'POST',headers:{'Content-Type':'application/json'},body:body},25000).then(extractTxt),
    fetchJSON('https://api.llm7.io/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:body2},25000).then(extractTxt)
   ];
   var first=new Promise(function(resolve,reject){
@@ -261,13 +280,13 @@ function ask(q){
   .catch(function(){
    var prompt=(sys+'\n\nUser: '+q+'\nAssistant:').slice(0,2400);
    var ctrl=('AbortController' in window)?new AbortController():null;
-   var p=fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt),ctrl?{signal:ctrl.signal}:undefined)
-    .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+   var p=fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?referrer=2ools.site',ctrl?{signal:ctrl.signal}:undefined)
+    .then(function(r){if(!r.ok){noteRate(r);throw new Error(r.status);}return r.text();})
     .then(function(t){if(!t||!t.trim()||/Free limit reached/.test(t))throw new Error('empty');return t.trim();});
    return withTimeout(p,12000).catch(function(e){if(ctrl)try{ctrl.abort();}catch(x){}throw e;});
   })
   .then(function(txt){typing.textContent=txt;chatHistory.push({role:'assistant',content:txt});})
-  .catch(function(){typing.textContent=S().err;})
+  .catch(function(){typing.textContent=rateWait>0?S().wait.replace('{s}',rateWait>=3600?Math.ceil(rateWait/3600)+'h':rateWait>=60?Math.ceil(rateWait/60)+' min':rateWait+'s'):(rateLimited?S().limit:S().err);})
   .then(function(){busy=false;sendBtn.disabled=false;log.scrollTop=log.scrollHeight;try{input.focus();}catch(e){}});
  }catch(e){
   if(typing)typing.textContent=S().err;
