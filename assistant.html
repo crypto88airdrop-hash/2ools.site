@@ -275,12 +275,12 @@ function liveContext(q){
 }
 function marketContext(q){
  if(!/(مبيعات|بيع|سوق|namebio|daily sales|market report|أخبار|اخبار|اليوم|sales today|recent sales|آخر المبيعات|احدث)/i.test(q))return Promise.resolve('');
- var kw='';var m=q.match(/keyword\s+([a-z0-9-]+)/i)||q.match(/كلمة\s+([a-z0-9-]+)/i);if(m)kw=m[1];
+ var kw='';var m=q.match(/keyword\s+([a-z0-9-]+)/i)||q.match(/كلمة\s+([a-z0-9-]+)/i);if(m)kw=m[1];else{var km=q.toLowerCase().match(/\b(ai|agent|agents|platform|platforms|crypto|rare|mexico|shop|cloud|data|health|pay|finance|travel|food|game|music|video|chat|bot|saas|web3)\b/);if(km)kw=km[1];}
  return fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/market'+(kw?'?keyword='+encodeURIComponent(kw):''),{method:'GET'},12000)
  .then(function(d){
    var lines=(d.reports||[]).map(function(r){return '- '+r.title+' ('+r.date+') '+(r.summary||'')+' Source: '+r.link;});
    var st=d.keywordStats?(' Keyword stats: '+JSON.stringify(d.keywordStats).slice(0,800)):'';
-   return '\n\nLIVE MARKET DATA from NameBio (fetched '+d.fetchedAt+'; cite NameBio and date, do not invent sales):\n'+lines.join('\n')+st;
+   return '\n\nLIVE MARKET DATA from NameBio (fetched '+d.fetchedAt+'). INSTRUCTIONS: Answer directly and concretely from this data. Do NOT ask clarifying questions. Do NOT say you cannot access data. Present: latest daily total, top sale, number of sales and average if in summaries, then relevant keyword/TLD stats if provided. Cite NameBio + report date + link. Never invent a sale not listed here.\n'+lines.join('\n')+st+(d.tldStats?(' TLD stats: '+JSON.stringify(d.tldStats).slice(0,900)):'');
  }).catch(function(){return '';});
 }
 function ask(q){
@@ -320,7 +320,7 @@ function ask(q){
     .then(function(t){if(!t||!t.trim()||/Free limit reached/.test(t))throw new Error('empty');return t.trim();});
    return withTimeout(p,12000).catch(function(e){if(ctrl)try{ctrl.abort();}catch(x){}throw e;});
   })
-  .then(function(txt){typing.textContent=txt;chatHistory.push({role:'assistant',content:txt});})
+  .then(function(txt){typing.innerHTML=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');chatHistory.push({role:'assistant',content:txt});})
   .catch(function(){typing.textContent=rateWait>0?S().wait.replace('{s}',rateWait>=3600?Math.ceil(rateWait/3600)+'h':rateWait>=60?Math.ceil(rateWait/60)+' min':rateWait+'s'):(rateLimited?S().limit:S().err);})
   .then(function(){busy=false;sendBtn.disabled=false;log.scrollTop=log.scrollHeight;try{input.focus();}catch(e){}}); });
  }catch(e){
