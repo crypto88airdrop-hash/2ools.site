@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#06080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f97316'/%3E%3Cstop offset='1' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='url(%23g)'/%3E%3Cpath d='M24 6c2 7-6 10-6 17a8 8 0 0 0 16 0c0-4-2-6-4-9 0 4-2 5-4 6 1-5 0-10-2-14z' fill='%23fff'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://cdn.tailwindcss.com">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <title>Free Domain & AI Startup Tools | 2ools.site</title>
@@ -23,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif'],outfit:['Outfit','sans-serif']},colors:{fire:{400:'#fb923c',500:'#f97316',600:'#ea580c',glow:'#ff4500'}}}}};</script>
+<script>window.tailwind&&(tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif'],outfit:['Outfit','sans-serif']},colors:{fire:{400:'#fb923c',500:'#f97316',600:'#ea580c',glow:'#ff4500'}}}}});</script>
 <style>
 body{font-family:'Plus Jakarta Sans',sans-serif;background-color:#06080d;color:#f3f4f6;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 .domain-font{font-family:'Outfit',sans-serif}
@@ -43,6 +45,36 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .sim-card{background:linear-gradient(120deg,#0d1420,#1c0f06);border:1px solid rgba(255,115,0,.3)}
 .sim-office{background:linear-gradient(180deg,#141a26 0%,#0a0d14 70%);border:1px solid #2a3348}
 .glow-sign{text-shadow:0 0 12px rgba(255,140,0,.9),0 0 34px rgba(255,69,0,.55)}
+
+/* --- brand simulator --- */
+.sim-mark{display:inline-block;line-height:0}.sim-mark-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 18px rgba(249,115,22,.35))}
+.sim-word-accent{background:linear-gradient(120deg,#ffb74d,#ff6d00 60%,#ff3d00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sim-logo-glow{position:absolute;inset:auto -20% -55% -20%;height:80%;background:radial-gradient(circle,rgba(255,106,0,.28),transparent 70%);pointer-events:none}
+.sim-card-stripe{position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#f59e0b,#ea580c,#dc2626)}
+.sim-qr{display:grid;grid-template-columns:repeat(7,5px);gap:1.5px;padding:5px;background:#fff;border-radius:6px;line-height:0}
+.sim-qr span{width:5px;height:5px;background:#e5e7eb;border-radius:1px}.sim-qr span.on{background:#111827}
+.sim-appicon{border-radius:22%;box-shadow:0 14px 30px rgba(249,115,22,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.sim-appicon .sim-mark-svg{border-radius:22%}
+.sim-phone{width:104px;border:2px solid #374151;border-radius:20px;background:linear-gradient(165deg,#1e293b,#0b0f16 65%);padding:6px 8px 8px;box-shadow:0 16px 34px rgba(0,0,0,.55)}
+.sim-phone-notch{width:34px;height:5px;border-radius:3px;background:#030712;margin:0 auto 5px}
+.sim-phone-status{display:flex;justify-content:space-between;align-items:center;color:#e5e7eb;font-size:8px;font-weight:700;padding:0 2px 6px}
+.sim-phone-dots{display:flex;gap:2px}.sim-phone-dots i{width:4px;height:4px;border-radius:50%;background:#9ca3af;display:block}
+.sim-phone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 6px}
+.sim-dummy{display:block;width:100%;aspect-ratio:1;border-radius:26%;background:linear-gradient(145deg,#334155,#1f2937);opacity:.75}
+.sim-phone-brand{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sim-phone-brand .sim-mark{width:100%;aspect-ratio:1}
+.sim-phone-brand em{font-style:normal;font-size:6.5px;font-weight:700;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sim-phone-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;padding:5px;border-radius:12px;background:rgba(255,255,255,.08)}
+.sim-office-wall{position:absolute;inset:0;background:linear-gradient(180deg,rgba(249,115,22,.10),transparent 45%),repeating-linear-gradient(90deg,transparent 0 46px,rgba(148,163,184,.07) 46px 47px)}
+.sim-sign-mark{filter:drop-shadow(0 0 14px rgba(255,140,0,.65))}
+.sim-desk{display:flex;gap:26px;margin-top:20px}
+.sim-desk span{display:block;width:52px;height:7px;border-radius:4px;background:linear-gradient(180deg,#3f4a5f,#1c2433);box-shadow:0 12px 18px rgba(0,0,0,.5)}
+/* --- RTL + mobile fixes --- */
+[dir="rtl"] .mr-2{margin-right:0;margin-left:.5rem}
+[dir="rtl"] .fa-chevron-right{transform:scaleX(-1)}
+[dir="rtl"] .lang-switch{direction:ltr}
+[dir="rtl"] input[type="number"],[dir="rtl"] input[type="email"]{direction:ltr;text-align:right}
+@media (max-width:480px){.sim-phone{display:none}}
 </style>
 <script>try{var l=localStorage.getItem("2ools-lang");if(l){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"?"rtl":"ltr");}}catch(e){}</script><script type="application/ld+json">
 {
@@ -219,7 +251,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <nav class="relative z-20 sticky top-0 backdrop-blur-md bg-[#06080d]/85 border-b border-gray-800/60">
 <div class="container mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
 <a href="index.html" class="domain-font font-black text-xl fire-gradient-text">2ools.site</a>
-<div class="flex items-center gap-5 text-sm font-semibold">
+<div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-semibold">
 <a href="index.html#domains" class="text-gray-300 hover:text-orange-400" data-i18n="nav_domains">Domains</a>
 <a href="tools.html" class="text-orange-400" data-i18n="tools_h1">Tools</a>
 <a href="guides/how-to-name-an-ai-agent-startup.html" class="text-gray-300 hover:text-orange-400" data-i18n="nav_guides">Guides</a>
@@ -249,7 +281,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <p class="text-sm text-gray-400 mt-2 mb-5">If someone hears your domain on a podcast or a call, can they type it correctly first time? Test it here.</p>
 <div class="grid sm:grid-cols-3 gap-3 mb-4">
 <div class="sm:col-span-2"><label class="lbl" data-i18n="name_or_domain">Name or domain</label><input id="radioInput" class="field" placeholder="e.g. agentsaur.com" maxlength="60"></div>
-<div class="flex items-end"><button onclick="radioTest()" class="btn-fire w-full py-2.5 text-sm" data-i18n="run_radio">Run Radio Test</button></div></div>
+<div class="flex items-end gap-2"><button onclick="radioTest()" class="btn-fire flex-grow py-2.5 text-sm" data-i18n="run_radio">Run Radio Test</button><button type="button" onclick="speakName(document.getElementById('radioInput').value)" class="px-3 py-2.5 text-sm font-bold rounded-xl border border-orange-500/40 text-orange-300 hover:bg-orange-600/10" title="Listen"><i class="fa-solid fa-volume-high"></i> <span>Listen</span></button><button type="button" onclick="spellName(document.getElementById('radioInput').value)" class="px-3 py-2.5 text-sm font-bold rounded-xl border border-gray-700 text-gray-300 hover:border-orange-500/50" title="Spell it"><i class="fa-solid fa-spell-check"></i> <span>Spell it</span></button></div></div>
 <div id="radioResults"></div>
 <p class="text-xs text-gray-500 mt-5 border-t border-gray-800/70 pt-4">Names that pass the radio test get remembered. Browse <a href="index.html#domains" class="text-orange-400 font-semibold">the portfolio</a> and test each one.</p>
 </section>
@@ -320,7 +352,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <p class="text-sm text-gray-400 mt-1 mb-4" data-i18n="suggest_sub">Know a free tool founders should try? Send it for review.</p>
 <form action="https://formsubmit.co/xraredomain@gmail.com" method="POST" class="grid sm:grid-cols-2 gap-3">
 <input type="hidden" name="_subject" value="Tool suggestion for 2ools.site">
-<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div><label class="lbl" data-i18n="tool_name">Tool name</label><input name="tool_name" required class="field w-full"></div>
 <div><label class="lbl" data-i18n="tool_url">Tool URL</label><input name="tool_url" type="url" required placeholder="https://…" class="field w-full"></div>
 <div><label class="lbl" data-i18n="tool_category">Category</label><select name="category" class="field w-full"><option data-i18n="cat_chat">Chat &amp; Writing</option><option data-i18n="cat_images">Images &amp; Design</option><option data-i18n="cat_coding">Coding</option><option data-i18n="cat_audio">Audio &amp; Video</option><option data-i18n="cat_productivity">Productivity &amp; Research</option><option data-i18n="domain_tools">Domain Tools</option></select></div>
@@ -331,15 +363,36 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </section>
 <script>
 (function(){
+var state={aiGrid:"cat_all",stageGrid:"cat_all"};
+function chipStyle(ch,on){ch.classList.toggle("border-orange-500",on);ch.classList.toggle("text-orange-300",on);ch.classList.toggle("bg-orange-600/10",on);}
+function applyGrid(gridId,attr){
+ var grid=document.getElementById(gridId);if(!grid)return;
+ var q=gridId==="aiGrid"?(document.getElementById("dirSearch").value||"").trim().toLowerCase():"";
+ var visible=0;
+ grid.querySelectorAll(".dir-card").forEach(function(c){
+  var okCat=state[gridId]==="cat_all"||c.getAttribute(attr)===state[gridId];
+  var okQ=!q||(c.getAttribute("data-name")+" "+c.textContent).toLowerCase().indexOf(q)>-1;
+  var show=okCat&&okQ;c.style.display=show?"":"none";if(show)visible++;
+ });
+ var empty=grid.parentNode.querySelector(".dir-empty");
+ if(!visible&&!empty){empty=document.createElement("p");empty.className="dir-empty text-sm text-gray-400 mt-4";grid.parentNode.appendChild(empty);}
+ if(empty){empty.textContent=(window.I18N?I18N.t("No tools match your search."):"No tools match your search.");empty.style.display=visible?"none":"";}
+}
 function wire(chipCls,gridId,attr){
- var chips=document.querySelectorAll("."+chipCls),grid=document.getElementById(gridId);
- function apply(f){grid.querySelectorAll(".dir-card").forEach(function(c){c.style.display=(f==="cat_all"||c.getAttribute(attr)===f)?"":"none";});}
- chips.forEach(function(ch){ch.addEventListener("click",function(){apply(ch.getAttribute("data-filter"));});});
+ var chips=document.querySelectorAll("."+chipCls);
+ chips.forEach(function(ch){
+  chipStyle(ch,ch.getAttribute("data-filter")==="cat_all");
+  ch.addEventListener("click",function(){
+   state[gridId]=ch.getAttribute("data-filter");
+   chips.forEach(function(c){chipStyle(c,c===ch);});
+   applyGrid(gridId,attr);
+  });
+ });
 }
 wire("dir-chip","aiGrid","data-cat");wire("stage-chip","stageGrid","data-stage");
 var s=document.getElementById("dirSearch");
-if(s)s.addEventListener("input",function(){var q=s.value.toLowerCase();
- document.querySelectorAll("#aiGrid .dir-card").forEach(function(c){c.style.display=c.getAttribute("data-name").indexOf(q)>-1?"":"none";});});
+if(s)s.addEventListener("input",function(){applyGrid("aiGrid","data-cat");});
+document.addEventListener("i18n:change",function(){applyGrid("aiGrid","data-cat");});
 })();
 </script>
 <section class="fiery-card rounded-3xl p-6 sm:p-8 text-center mt-4">
@@ -379,9 +432,30 @@ if(s)s.addEventListener("input",function(){var q=s.value.toLowerCase();
 <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 border border-orange-500/50 text-white text-xs sm:text-sm px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3"><i class="fa-solid fa-circle-check text-emerald-400 text-base"></i><span id="toastMsg" data-i18n="copied">Copied successfully!</span></div>
 <script>
 function showToast(msg){var t=document.getElementById('toast');document.getElementById('toastMsg').innerText=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3200);}
-function copyDomain(event,domainName){if(event)event.stopPropagation();function done(){showToast('Domain "'+domainName+'" copied to clipboard!');}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(domainName).then(done).catch(function(){fallback();});}else fallback();function fallback(){var i=document.createElement('input');i.value=domainName;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(i);done();}}
+function copyDomain(event,domainName){if(event)event.stopPropagation();function done(){showToast('"'+domainName+'" '+(window.I18N?I18N.t('copied to clipboard!'):'copied to clipboard!'));}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(domainName).then(done).catch(function(){fallback();});}else fallback();function fallback(){var i=document.createElement('input');i.value=domainName;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(i);done();}}
 </script>
 <script>
+function T(s){return window.I18N?I18N.t(s):s;}
+function speakText(text,rate){
+ if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){alert(T('Voice playback is not available in this browser.'));return;}
+ try{window.speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate||0.92;
+ window.speechSynthesis.speak(u);}catch(e){alert(T('Voice playback is not available in this browser.'));}
+}
+function speakName(raw){
+ var v=(raw||'').trim();if(!v)return;
+ var p=splitDomain(v.indexOf('.')>-1?v:v+'.com');
+ speakText(cap(p.base)+(p.ext?' dot '+p.ext:''));
+}
+function spellName(raw){
+ var v=(raw||'').trim();if(!v)return;
+ var p=splitDomain(v.indexOf('.')>-1?v:v+'.com');
+ speakText(p.base.split('').join(', ')+(p.ext?'. dot '+p.ext.split('').join(', '):''),0.75);
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-speak]'):null;
+ if(b)speakName(b.getAttribute('data-speak'));
+});
 var PORTFOLIO=[
  {name:'AgentSaur.com',page:'agentsaur.html',keys:['agent','saur','dino','hunter','autonom']},
  {name:'Platforms.agency',page:'platforms.html',keys:['platform','agency','marketplace','studio']},
@@ -418,8 +492,8 @@ function availableCards(hits){
  if(!hits.length)return '';
  return '<div class="mt-4 space-y-2">'+hits.map(function(p){
   return '<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/30 px-4 py-3">'
-  +'<span class="text-sm"><span class="text-emerald-400 font-bold">Available now:</span> <span class="domain-font font-extrabold text-white">'+p.name+'</span></span>'
-  +'<a href="'+p.page+'" class="text-xs font-bold text-orange-400 hover:text-orange-300">View &amp; make an offer <i class="fa-solid fa-arrow-right text-[9px]"></i></a></div>';
+  +'<span class="text-sm"><span class="text-emerald-400 font-bold">'+T('Available now:')+'</span> <span class="domain-font font-extrabold text-white">'+p.name+'</span></span>'
+  +'<a href="'+p.page+'" class="text-xs font-bold text-orange-400 hover:text-orange-300">'+T('View & make an offer')+' <i class="fa-solid fa-arrow-right text-[9px]"></i></a></div>';
  }).join('')+'</div>';
 }
 function seededRand(seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}return function(){h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return ((h>>>0)%10000)/10000;};}
@@ -430,7 +504,7 @@ function genNames(){
  var kw=document.getElementById('genKeyword').value.trim().toLowerCase().replace(/[^a-z]/g,'');
  var ind=document.getElementById('genIndustry').value;
  var out=document.getElementById('genResults');
- if(kw.length<2){out.innerHTML='<p class="text-sm text-amber-400">Type a keyword of at least 2 letters.</p>';return;}
+ if(kw.length<2){out.innerHTML='<p class="text-sm text-amber-400">'+T('Type a keyword of at least 2 letters.')+'</p>';return;}
  var pre={ai:['agent','neuro','cogni','synth','auto','mind'],saas:['cloud','flow','stack','sync','hub','base'],
   agency:['studio','craft','build','launch','forge','prime'],crypto:['chain','block','token','vault','ledger','orbit'],
   shop:['shop','store','cart','mart','goods','drop'],general:['nova','apex','prime','swift','bright','core']}[ind]||[];
@@ -448,32 +522,32 @@ function genNames(){
  }
  var list=Object.keys(names).map(function(n){return{n:n,s:brandScore(n)};}).sort(function(a,b){return b.s-a.s;});
  out.innerHTML='<div class="grid sm:grid-cols-2 gap-2.5">'+list.map(function(x){
-  return '<div class="flex items-center justify-between gap-2 rounded-xl bg-gray-900/80 border border-gray-800 px-4 py-3"><span class="domain-font font-bold text-white truncate">'+esc(x.n)+'</span>'+scoreBadge(x.s)+'</div>';
- }).join('')+'</div><p class="text-[11px] text-gray-500 mt-3">Score blends length, pronounceability and extension strength. Availability is not checked — verify before planning around a name.</p>'
+  return '<div class="flex items-center justify-between gap-2 rounded-xl bg-gray-900/80 border border-gray-800 px-4 py-3"><span class="domain-font font-bold text-white truncate">'+esc(x.n)+'</span><span class="flex items-center gap-2 shrink-0"><button type="button" data-speak="'+esc(x.n)+'" title="Listen" aria-label="Listen" class="text-orange-400 hover:text-orange-300 px-1"><i class="fa-solid fa-volume-high text-xs"></i></button>'+scoreBadge(x.s)+'</span></div>';
+ }).join('')+'</div><p class="text-[11px] text-gray-500 mt-3">'+T('Score blends length, pronounceability and extension strength. Availability is not checked — verify before planning around a name.')+'</p>'
  +availableCards(portfolioMatch(kw+' '+ind+' '+list.map(function(x){return x.n;}).join(' ')));
 }
 
 /* ---------- Radio test ---------- */
 function radioTest(){
  var raw=document.getElementById('radioInput').value.trim();var out=document.getElementById('radioResults');
- if(!raw){out.innerHTML='<p class="text-sm text-amber-400">Type a name or domain first.</p>';return;}
+ if(!raw){out.innerHTML='<p class="text-sm text-amber-400">'+T('Type a name or domain first.')+'</p>';return;}
  var p=splitDomain(raw.indexOf('.')>-1?raw:raw+'.com');var base=p.base;var issues=[];
- if(/-/.test(base))issues.push('Contains a hyphen — people forget it when typing from memory.');
- if(/[0-9]/.test(base))issues.push('Contains a number — listeners will not know if it is "4" or "for".');
- if(/(.)\1/.test(base))issues.push('Has a double letter — a classic spelling trap when heard aloud.');
- if(/ph/.test(base))issues.push('"ph" can be heard as "f" — expect misspellings.');
- if(/c[kq]|x/.test(base))issues.push('Hard consonant clusters / "x" can be spelled several ways.');
- if(base.length>10)issues.push('Longer than 10 characters — harder to recall and type.');
- if(!/[aeiou]/.test(base))issues.push('No vowel — very hard to pronounce as a word.');
- if(/(.)\1\1/.test(base))issues.push('Triple repeated letter — almost always typed wrong.');
+ if(/-/.test(base))issues.push(T('Contains a hyphen — people forget it when typing from memory.'));
+ if(/[0-9]/.test(base))issues.push(T('Contains a number — listeners will not know if it is "4" or "for".'));
+ if(/(.)\1/.test(base))issues.push(T('Has a double letter — a classic spelling trap when heard aloud.'));
+ if(/ph/.test(base))issues.push(T('"ph" can be heard as "f" — expect misspellings.'));
+ if(/c[kq]|x/.test(base))issues.push(T('Hard consonant clusters / "x" can be spelled several ways.'));
+ if(base.length>10)issues.push(T('Longer than 10 characters — harder to recall and type.'));
+ if(!/[aeiou]/.test(base))issues.push(T('No vowel — very hard to pronounce as a word.'));
+ if(/(.)\1\1/.test(base))issues.push(T('Triple repeated letter — almost always typed wrong.'));
  var s=pronounceScore(base);if(p.ext&&p.ext!=='com')s=Math.max(5,s-5);
  var spelled=base.split('').join('-').toUpperCase();
  out.innerHTML='<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4">'
  +'<div class="flex flex-wrap items-center justify-between gap-2"><span class="domain-font font-extrabold text-white text-lg">'+esc(base+(p.ext?'.'+p.ext:''))+'</span>'+scoreBadge(s)+'</div>'
- +'<p class="text-sm text-gray-300 mt-3"><span class="text-gray-500">Say it:</span> "'+esc(cap(base))+(p.ext?' dot '+esc(p.ext):'')+'"</p>'
- +'<p class="text-sm text-gray-300 mt-1"><span class="text-gray-500">Spell it:</span> '+esc(spelled)+(p.ext?' — dot '+esc(p.ext.toUpperCase()):'')+'</p>'
+ +'<p class="text-sm text-gray-300 mt-3"><span class="text-gray-500">'+T('Say it:')+'</span> "'+esc(cap(base))+(p.ext?' dot '+esc(p.ext):'')+'"</p>'
+ +'<p class="text-sm text-gray-300 mt-1"><span class="text-gray-500">'+T('Spell it:')+'</span> '+esc(spelled)+(p.ext?' — dot '+esc(p.ext.toUpperCase()):'')+'</p>'
  +(issues.length?'<ul class="mt-3 space-y-1.5 text-sm text-amber-300">'+issues.map(function(i){return '<li><i class="fa-solid fa-triangle-exclamation mr-2 text-xs"></i>'+esc(i)+'</li>';}).join('')+'</ul>'
- :'<p class="mt-3 text-sm text-emerald-400"><i class="fa-solid fa-circle-check mr-2"></i>No spelling traps detected — this passes the radio test.</p>')
+ :'<p class="mt-3 text-sm text-emerald-400"><i class="fa-solid fa-circle-check mr-2"></i>'+T('No spelling traps detected — this passes the radio test.')+'</p>')
  +'</div>'+availableCards(portfolioMatch(raw));
 }
 
@@ -484,7 +558,7 @@ function aiNames(){
  var tone=document.getElementById('aiTone').value;
  var out=document.getElementById('aiNameResults');
  var words=what.replace(/[^a-z\s]/g,'').split(/\s+/).filter(function(w){return w.length>2&&['the','and','for','with','that','your','you','our'].indexOf(w)<0;});
- if(!words.length){out.innerHTML='<p class="text-sm text-amber-400">Describe what your AI product does, e.g. "books meetings for sales teams".</p>';return;}
+ if(!words.length){out.innerHTML='<p class="text-sm text-amber-400">'+T('Describe what your AI product does, e.g. "books meetings for sales teams".')+'</p>';return;}
  var roots={bold:['saur','apex','titan','forge','hunt','strike','roar'],friendly:['buddy','helper','mate','pal','loop','nest','beam'],
   technical:['neuro','synth','cogni','vector','kernel','logic','agent'],premium:['aurum','velvet','onyx','prime','elite','crown','sterling']}[tone];
  var tails={sales:['close','pipeline','deal','hunt','reach'],support:['care','resolve','help','answer','desk'],
@@ -505,9 +579,9 @@ function aiNames(){
   return{n:n,variants:variants,s:brandScore(n+'.com')};}).sort(function(a,b){return b.s-a.s;});
  out.innerHTML='<div class="space-y-2.5">'+list.map(function(x){
   return '<div class="rounded-xl bg-gray-900/80 border border-gray-800 px-4 py-3"><div class="flex items-center justify-between gap-2">'
-  +'<span class="domain-font font-extrabold text-white">'+esc(x.n)+'</span>'+scoreBadge(x.s)+'</div>'
+  +'<span class="domain-font font-extrabold text-white">'+esc(x.n)+'</span><span class="flex items-center gap-2 shrink-0"><button type="button" data-speak="'+esc(x.n)+'.com" title="Listen" aria-label="Listen" class="text-orange-400 hover:text-orange-300 px-1"><i class="fa-solid fa-volume-high text-xs"></i></button>'+scoreBadge(x.s)+'</span></div>'
   +'<div class="flex flex-wrap gap-1.5 mt-2">'+x.variants.map(function(v){return '<span class="text-[11px] px-2 py-0.5 rounded-md bg-gray-800 text-gray-300">'+esc(v)+'</span>';}).join('')+'</div></div>';
- }).join('')+'</div><p class="text-[11px] text-gray-500 mt-3">Domain variants are suggestions to check, not confirmed availability. Always run a trademark search before committing to a name.</p>'
+ }).join('')+'</div><p class="text-[11px] text-gray-500 mt-3">'+T('Domain variants are suggestions to check, not confirmed availability. Always run a trademark search before committing to a name.')+'</p>'
  +availableCards(portfolioMatch(what+' '+aud+' agent saur mex '+list.map(function(x){return x.n;}).join(' ')));
 }
 
@@ -518,29 +592,33 @@ function roiCalc(){
  var cost=parseFloat(document.getElementById('roiCost').value)||0;
  var pct=parseFloat(document.getElementById('roiPct').value)||0;
  var out=document.getElementById('roiResults');
- if(team<=0||hours<=0||cost<=0||pct<=0){out.innerHTML='<p class="text-sm text-amber-400">Fill in all four numbers to see the estimate.</p>';return;}
+ if(team<=0||hours<=0||cost<=0||pct<=0){out.innerHTML='<p class="text-sm text-amber-400">'+T('Fill in all four numbers to see the estimate.')+'</p>';return;}
  pct=Math.min(100,pct);
  var weeklyHours=team*hours*(pct/100);
  var monthly=weeklyHours*4.33*cost;var annual=monthly*12;
  function money(v){return '$'+Math.round(v).toLocaleString('en-US');}
  out.innerHTML='<div class="grid grid-cols-3 gap-2.5 text-center">'
- +'<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4"><div class="domain-font font-extrabold text-emerald-400 text-lg sm:text-2xl">'+weeklyHours.toFixed(1)+'h</div><div class="text-[11px] text-gray-400 mt-1">hours saved / week</div></div>'
- +'<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4"><div class="domain-font font-extrabold text-emerald-400 text-lg sm:text-2xl">'+money(monthly)+'</div><div class="text-[11px] text-gray-400 mt-1">est. saving / month</div></div>'
- +'<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4"><div class="domain-font font-extrabold text-emerald-400 text-lg sm:text-2xl">'+money(annual)+'</div><div class="text-[11px] text-gray-400 mt-1">est. saving / year</div></div></div>'
+ +'<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4"><div class="domain-font font-extrabold text-emerald-400 text-lg sm:text-2xl">'+weeklyHours.toFixed(1)+'h</div><div class="text-[11px] text-gray-400 mt-1">'+T('hours saved / week')+'</div></div>'
+ +'<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4"><div class="domain-font font-extrabold text-emerald-400 text-lg sm:text-2xl">'+money(monthly)+'</div><div class="text-[11px] text-gray-400 mt-1">'+T('est. saving / month')+'</div></div>'
+ +'<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4"><div class="domain-font font-extrabold text-emerald-400 text-lg sm:text-2xl">'+money(annual)+'</div><div class="text-[11px] text-gray-400 mt-1">'+T('est. saving / year')+'</div></div></div>'
  +'<p class="text-sm text-gray-300 mt-4">That is roughly <strong class="text-white">'+Math.round(weeklyHours*52).toLocaleString('en-US')+' hours a year</strong> your team could spend on work that actually grows the business. Any agent tool or brand investment that costs less than '+money(monthly)+' a month pays for itself on these numbers alone.</p>'
- +'<p class="text-[11px] text-gray-500 mt-3">Estimate only, based on the numbers you entered (4.33 weeks/month). Real savings depend on your workflows, tooling costs and adoption.</p>';
+ +'<p class="text-[11px] text-gray-500 mt-3">'+T('Estimate only, based on the numbers you entered (4.33 weeks/month). Real savings depend on your workflows, tooling costs and adoption.')+'</p>';
 }
 
 /* ---------- WHOIS via RDAP ---------- */
 function whoisLookup(){
  var raw=document.getElementById('whoisInput').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
  var out=document.getElementById('whoisResults');
- if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(raw)){out.innerHTML='<p class="text-sm text-amber-400">Enter a full domain, e.g. example.com</p>';return;}
+ if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(raw)){out.innerHTML='<p class="text-sm text-amber-400">'+T('Enter a full domain, e.g. example.com')+'</p>';return;}
  out.innerHTML='<p class="text-sm text-gray-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Looking up '+esc(raw)+'…</p>';
- var urls=['https://rdap.org/domain/'+encodeURIComponent(raw)];
- if(/\.(com|net)$/.test(raw))urls.push('https://rdap.verisign.com/'+raw.split('.').pop()+'/v1/domain/'+encodeURIComponent(raw));
+ var urls=[];var ext=raw.split('.').pop();
+ if(/^(com|net)$/.test(ext))urls.push('https://rdap.verisign.com/'+ext+'/v1/domain/'+encodeURIComponent(raw));
+ if(/^(agency|shop)$/.test(ext))urls.push('https://rdap.identitydigital.services/rdap/domain/'+encodeURIComponent(raw));
+ if(ext==='xyz')urls.push('https://rdap.centralnic.com/xyz/domain/'+encodeURIComponent(raw));
+ urls.push('https://rdap.org/domain/'+encodeURIComponent(raw));
  function tryUrl(i){
-  return fetch(urls[i],{headers:{'Accept':'application/rdap+json'}}).then(function(r){
+  var ctl=('AbortController' in window)?new AbortController():null;var timer=ctl?setTimeout(function(){ctl.abort();},9000):null;
+  return fetch(urls[i],{headers:{'Accept':'application/rdap+json'},signal:ctl?ctl.signal:undefined}).then(function(r){if(timer)clearTimeout(timer);return r;}).then(function(r){
    if(r.status===404)throw new Error('notfound');
    if(!r.ok)throw new Error('http '+r.status);
    return r.json();
@@ -557,10 +635,10 @@ function whoisLookup(){
   var ns=(d.nameservers||[]).map(function(n){return n.ldhName;}).filter(Boolean).join(', ')||'—';
   out.innerHTML='<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4 text-sm space-y-2">'
   +'<div class="domain-font font-extrabold text-white text-lg">'+esc(d.ldhName||raw)+'</div>'
-  +'<p><span class="text-gray-500">Registrar:</span> '+esc(registrar)+'</p>'
-  +'<p><span class="text-gray-500">Registered:</span> '+fmt(dates.registration)+' &nbsp; <span class="text-gray-500">Expires:</span> '+fmt(dates.expiration)+'</p>'
-  +'<p><span class="text-gray-500">Status:</span> '+esc(status)+'</p>'
-  +'<p class="break-all"><span class="text-gray-500">Nameservers:</span> '+esc(ns)+'</p></div>'
+  +'<p><span class="text-gray-500">'+T('Registrar:')+'</span> '+esc(registrar)+'</p>'
+  +'<p><span class="text-gray-500">'+T('Registered:')+'</span> '+fmt(dates.registration)+' &nbsp; <span class="text-gray-500">'+T('Expires:')+'</span> '+fmt(dates.expiration)+'</p>'
+  +'<p><span class="text-gray-500">'+T('Status:')+'</span> '+esc(status)+'</p>'
+  +'<p class="break-all"><span class="text-gray-500">'+T('Nameservers:')+'</span> '+esc(ns)+'</p></div>'
   +availableCards(portfolioMatch(raw));
  }).catch(function(e){
   out.innerHTML='<p class="text-sm text-amber-400">'+(e.message==='notfound'
@@ -574,18 +652,20 @@ function whoisLookup(){
 function compareDomains(){
  var vals=[1,2,3].map(function(i){return document.getElementById('cmp'+i).value.trim();}).filter(Boolean);
  var out=document.getElementById('cmpResults');
- if(vals.length<2){out.innerHTML='<p class="text-sm text-amber-400">Enter at least two domains to compare.</p>';return;}
+ if(vals.length<2){out.innerHTML='<p class="text-sm text-amber-400">'+T('Enter at least two domains to compare.')+'</p>';return;}
  var rows=vals.map(function(v){var p=splitDomain(v);return{v:v,base:p.base,ext:p.ext||'—',len:p.base.length,
   pron:pronounceScore(p.base),tier:extTier(p.ext),score:brandScore(v)};});
  var best=Math.max.apply(null,rows.map(function(r){return r.score;}));
  out.innerHTML='<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-gray-500 text-xs uppercase tracking-wide">'
- +'<th class="py-2 pr-3">Domain</th><th class="py-2 pr-3">Length</th><th class="py-2 pr-3">Extension</th><th class="py-2 pr-3">Pronounce</th><th class="py-2">Brand score</th></tr></thead><tbody>'
+ +'<th class="py-2 pr-3">'+T('Domain')+'</th><th class="py-2 pr-3">'+T('Length')+'</th><th class="py-2 pr-3">'+T('Extension')+'</th><th class="py-2 pr-3">'+T('Pronounce')+'</th><th class="py-2">'+T('Brand score')+'</th></tr></thead><tbody>'
  +rows.map(function(r){return '<tr class="border-t border-gray-800"><td class="py-2.5 pr-3 domain-font font-bold '+(r.score===best?'text-emerald-400':'text-white')+'">'+esc(r.v)+(r.score===best?' <i class="fa-solid fa-crown text-amber-400 text-xs"></i>':'')+'</td>'
  +'<td class="py-2.5 pr-3 text-gray-300">'+r.len+'</td><td class="py-2.5 pr-3 text-gray-300">.'+esc(r.ext)+' ('+r.tier+')</td>'
  +'<td class="py-2.5 pr-3 text-gray-300">'+r.pron+'/100</td><td class="py-2.5">'+scoreBadge(r.score)+'</td></tr>';}).join('')
- +'</tbody></table></div><p class="text-[11px] text-gray-500 mt-3">Scores are a naming-quality guide (length, pronounceability, extension tier), not a valuation.</p>'
+ +'</tbody></table></div><p class="text-[11px] text-gray-500 mt-3">'+T('Scores are a naming-quality guide (length, pronounceability, extension tier), not a valuation.')+'</p>'
  +availableCards(portfolioMatch(vals.join(' ')));
 }
+[['genKeyword',genNames],['radioInput',radioTest],['aiWhat',aiNames],['whoisInput',whoisLookup],['cmp1',compareDomains],['cmp2',compareDomains],['cmp3',compareDomains]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();pair[1]();}});});
+['roiTeam','roiHours','roiCost','roiPct'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();roiCalc();}});});
 </script>
 <script src="assets/i18n.js"></script></body>
 </html>
