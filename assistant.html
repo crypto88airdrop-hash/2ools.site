@@ -265,6 +265,16 @@ function extractTxt(d){
  if(typeof c==='string'&&c.trim())return c.trim();
  throw new Error('empty');
 }
+function marketContext(q){
+ if(!/(مبيعات|بيع|سوق|namebio|daily sales|market report|أخبار|اخبار|اليوم|sales today|recent sales|آخر المبيعات|احدث)/i.test(q))return Promise.resolve('');
+ var kw='';var m=q.match(/keyword\s+([a-z0-9-]+)/i)||q.match(/كلمة\s+([a-z0-9-]+)/i);if(m)kw=m[1];
+ return fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/market'+(kw?'?keyword='+encodeURIComponent(kw):''),{method:'GET'},12000)
+ .then(function(d){
+   var lines=(d.reports||[]).map(function(r){return '- '+r.title+' ('+r.date+') '+(r.summary||'')+' Source: '+r.link;});
+   var st=d.keywordStats?(' Keyword stats: '+JSON.stringify(d.keywordStats).slice(0,800)):'';
+   return '\n\nLIVE MARKET DATA from NameBio (fetched '+d.fetchedAt+'; cite NameBio and date, do not invent sales):\n'+lines.join('\n')+st;
+ }).catch(function(){return '';});
+}
 function ask(q){
  if(busy||!q||!q.trim())return;busy=true;sendBtn.disabled=true;input.value='';rateWait=0;rateLimited=false;
  var typing=null;
@@ -274,7 +284,7 @@ function ask(q){
   typing.innerHTML='<span class="typing"><span></span><span></span><span></span></span> ';
   var tspan=document.createElement('span');tspan.textContent=S().thinking||'Thinking…';typing.appendChild(tspan);
   log.scrollTop=log.scrollHeight;
-  var sys=SYSTEM+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q);
+  marketContext(q).then(function(market){ var sys=SYSTEM+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q)+market;
   var hist=chatHistory.slice(-4).map(function(m){return {role:m.role,content:String(m.content).slice(0,1500)};});
   var msgs=[{role:'system',content:sys.slice(0,9000)}].concat(hist);
   var total=msgs.reduce(function(a,m){return a+m.content.length;},0);
@@ -304,7 +314,7 @@ function ask(q){
   })
   .then(function(txt){typing.textContent=txt;chatHistory.push({role:'assistant',content:txt});})
   .catch(function(){typing.textContent=rateWait>0?S().wait.replace('{s}',rateWait>=3600?Math.ceil(rateWait/3600)+'h':rateWait>=60?Math.ceil(rateWait/60)+' min':rateWait+'s'):(rateLimited?S().limit:S().err);})
-  .then(function(){busy=false;sendBtn.disabled=false;log.scrollTop=log.scrollHeight;try{input.focus();}catch(e){}});
+  .then(function(){busy=false;sendBtn.disabled=false;log.scrollTop=log.scrollHeight;try{input.focus();}catch(e){}}); });
  }catch(e){
   if(typing)typing.textContent=S().err;
   busy=false;sendBtn.disabled=false;
