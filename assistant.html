@@ -265,6 +265,14 @@ function extractTxt(d){
  if(typeof c==='string'&&c.trim())return c.trim();
  throw new Error('empty');
 }
+function liveContext(q){
+ var jobs=[];
+ var dm=q.toLowerCase().match(/\b[a-z0-9-]+\.(com|net|org|io|ai|xyz|agency|shop|co|app|dev)\b/);
+ if(dm)jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/lookup?domain='+encodeURIComponent(dm[0]),{method:'GET'},12000).then(function(d){return '\n\nLIVE DOMAIN LOOKUP (RDAP/DNS/Wayback/NameBio, cite sources, fetched '+d.fetchedAt+'): '+JSON.stringify(d).slice(0,2200);}).catch(function(){return '';}));
+ if(/(أخبار|اخبار|news|شركات ناشئة|startup news|ترند|trend)/i.test(q))jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/news?q='+encodeURIComponent(/domain|دومين/i.test(q)?'domain names':'AI startup'),{method:'GET'},12000).then(function(d){return '\n\nLIVE NEWS from Hacker News (cite titles/dates): '+JSON.stringify(d.items).slice(0,1500);}).catch(function(){return '';}));
+ jobs.push(marketContext(q));
+ return Promise.all(jobs).then(function(parts){return parts.join('');});
+}
 function marketContext(q){
  if(!/(مبيعات|بيع|سوق|namebio|daily sales|market report|أخبار|اخبار|اليوم|sales today|recent sales|آخر المبيعات|احدث)/i.test(q))return Promise.resolve('');
  var kw='';var m=q.match(/keyword\s+([a-z0-9-]+)/i)||q.match(/كلمة\s+([a-z0-9-]+)/i);if(m)kw=m[1];
@@ -284,7 +292,7 @@ function ask(q){
   typing.innerHTML='<span class="typing"><span></span><span></span><span></span></span> ';
   var tspan=document.createElement('span');tspan.textContent=S().thinking||'Thinking…';typing.appendChild(tspan);
   log.scrollTop=log.scrollHeight;
-  marketContext(q).then(function(market){ var sys=SYSTEM+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q)+market;
+  liveContext(q).then(function(market){ var sys=SYSTEM+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q)+market;
   var hist=chatHistory.slice(-4).map(function(m){return {role:m.role,content:String(m.content).slice(0,1500)};});
   var msgs=[{role:'system',content:sys.slice(0,9000)}].concat(hist);
   var total=msgs.reduce(function(a,m){return a+m.content.length;},0);
