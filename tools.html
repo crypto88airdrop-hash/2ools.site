@@ -307,7 +307,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <h2 class="domain-font text-xl sm:text-2xl font-extrabold"><i class="fa-solid fa-globe text-orange-500 mr-2"></i><span>TLD Count Checker</span></h2>
 <p class="text-sm text-gray-400 mt-2 mb-5">How many extensions is a word taken in — and how many actually have a website? A quick demand check before you buy. We check 180 major extensions live via DNS.</p>
 <div class="grid sm:grid-cols-3 gap-3 mb-4">
-<div class="sm:col-span-2"><label class="lbl">Keyword</label><input id="tldInput" class="field" placeholder="e.g. boxes" maxlength="40"></div>
+<div class="sm:col-span-2"><label class="lbl">Keyword</label><input id="tldInput" class="field" placeholder="e.g. nova" maxlength="40"></div>
 <div class="flex items-end"><button id="tldBtn" onclick="tldCount()" class="btn-fire w-full py-2.5 text-sm">Count TLDs</button></div></div>
 <div id="tldResults"></div>
 <p class="text-xs text-gray-500 mt-5 border-t border-gray-800/70 pt-4">A word taken in many extensions signals real demand. See <a href="index.html#domains" class="text-orange-400 font-semibold">premium domains for sale here</a> — ready for secure transfer via Make Offer.</p>
@@ -660,7 +660,7 @@ var TLD_LIST="com net org io ai co app dev xyz me info biz tv cc us uk de fr es 
 function tldCount(){
  var kw=document.getElementById('tldInput').value.trim().toLowerCase().replace(/^https?:\/\//,'').split('.')[0].replace(/[^a-z0-9-]/g,'');
  var out=document.getElementById('tldResults');var btn=document.getElementById('tldBtn');
- if(!kw){out.innerHTML='<p class="text-sm text-orange-300">Enter a keyword first, e.g. boxes</p>';return;}
+ if(!kw){out.innerHTML='<p class="text-sm text-orange-300">Enter a keyword first, e.g. nova</p>';return;}
  btn.disabled=true;btn.textContent='Checking…';
  out.innerHTML='<p class="text-sm text-gray-400">Checking '+TLD_LIST.length+' extensions for <b class="text-white">'+esc(kw)+'</b>… <span id="tldProg">0</span>/'+TLD_LIST.length+'</p>';
  var results={},done=0,queue=TLD_LIST.slice();
