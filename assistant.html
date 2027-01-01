@@ -490,7 +490,7 @@ function ask(q){
   typing.innerHTML='<span class="typing"><span></span><span></span><span></span></span> ';
   var tspan=document.createElement('span');tspan.textContent=S().thinking||'Thinking…';typing.appendChild(tspan);
   log.scrollTop=log.scrollHeight;
-  liveContext(q).then(function(market){try{tspan.textContent=(lang()==='ar'?'عم أكتب الرد…':'Writing your answer…');}catch(e){} var sys=SYSTEM+convContext()+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q)+market;
+  liveContext(q).then(function(market){try{tspan.textContent=(lang()==='ar'?'عم أكتب الرد…':'Writing your answer…');}catch(e){} var sys=SYSTEM+convContext()+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q)+market;+(/[\u0600-\u06FF]/.test(q)?'\n\nCRITICAL LANGUAGE RULE: The visitor wrote in Arabic. Reply ENTIRELY in Arabic, including all headings and structure labels, except domain names, brand/source names and URLs. Never reply in English to an Arabic question.':'\n\nCRITICAL LANGUAGE RULE: Reply in the same language as the visitor last message, including all headings.');
   var hist=chatHistory.slice(-10).map(function(m){return {role:m.role,content:String(m.content).slice(0,m.role==='user'?600:900)};});
   var msgs=[{role:'system',content:sys.slice(0,9000)}].concat(hist);
   var total=msgs.reduce(function(a,m){return a+m.content.length;},0);
