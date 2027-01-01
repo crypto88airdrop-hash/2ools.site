@@ -331,6 +331,15 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <div id="whoisResults"></div>
 <p class="text-xs text-gray-500 mt-5 border-t border-gray-800/70 pt-4">Researching a name? Compare it with the <a href="index.html#domains" class="text-orange-400 font-semibold">domains for sale here</a> — every one is ready for secure transfer.</p>
 </section>
+<section class="fiery-card rounded-3xl p-5 sm:p-7 mb-8" id="tld-count">
+<h2 class="domain-font text-xl sm:text-2xl font-extrabold"><i class="fa-solid fa-globe text-orange-500 mr-2"></i><span>TLD Count Checker</span></h2>
+<p class="text-sm text-gray-400 mt-2 mb-5">How many extensions is a word taken in — and how many actually have a website? A quick demand check before you buy. We check 180 major extensions live via DNS.</p>
+<div class="grid sm:grid-cols-3 gap-3 mb-4">
+<div class="sm:col-span-2"><label class="lbl">Keyword</label><input id="tldInput" class="field" placeholder="e.g. boxes" maxlength="40"></div>
+<div class="flex items-end"><button id="tldBtn" onclick="tldCount()" class="btn-fire w-full py-2.5 text-sm">Count TLDs</button></div></div>
+<div id="tldResults"></div>
+<p class="text-xs text-gray-500 mt-5 border-t border-gray-800/70 pt-4">A word taken in many extensions signals real demand. See <a href="index.html#domains" class="text-orange-400 font-semibold">premium domains for sale here</a> — ready for secure transfer via Make Offer.</p>
+</section>
 <section class="fiery-card rounded-3xl p-5 sm:p-7 mb-8" id="comparison">
 <h2 class="domain-font text-xl sm:text-2xl font-extrabold"><i class="fa-solid fa-scale-balanced text-orange-500 mr-2"></i><span data-i18n="comparison">Domain Comparison</span></h2>
 <p class="text-sm text-gray-400 mt-2 mb-5">Compare up to three domains side by side: length, extension strength, pronounceability and overall brand score.</p>
@@ -673,7 +682,53 @@ function compareDomains(){
  +'</tbody></table></div><p class="text-[11px] text-gray-500 mt-3">'+T('Scores are a naming-quality guide (length, pronounceability, extension tier), not a valuation.')+'</p>'
  +availableCards(portfolioMatch(vals.join(' ')));
 }
-[['genKeyword',genNames],['radioInput',radioTest],['aiWhat',aiNames],['whoisInput',whoisLookup],['cmp1',compareDomains],['cmp2',compareDomains],['cmp3',compareDomains]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();pair[1]();}});});
+
+/* ---------- TLD Count via DNS-over-HTTPS ---------- */
+var TLD_LIST="com net org io ai co app dev xyz me info biz tv cc us uk de fr es it nl ca au jp cn in br mx shop store online site tech agency digital cloud network systems solutions company business world today life live news blog media design studio pro top club space website art audio auto beauty bet bio blue build buzz cafe camera cards care cash center chat city cleaning clinic clothing codes coffee community computer consulting contact cool country credit dance date dating deals delivery dental diamonds direct directory discount dog domains earth eco education email energy engineer equipment estate events exchange expert express family fans farm fashion finance fish fit fitness flights flowers football forum foundation fun fund furniture gallery game games garden gifts glass global gold golf green group guide guru health help hockey holiday homes horse hospital host house icu industries ink institute insure international jewelry kitchen land lawyer legal lighting limited llc loan love ltd luxury management market marketing men mobi money movie name ninja one organic page paris partners parts party".split(" ");
+function tldCount(){
+ var kw=document.getElementById('tldInput').value.trim().toLowerCase().replace(/^https?:\/\//,'').split('.')[0].replace(/[^a-z0-9-]/g,'');
+ var out=document.getElementById('tldResults');var btn=document.getElementById('tldBtn');
+ if(!kw){out.innerHTML='<p class="text-sm text-orange-300">Enter a keyword first, e.g. boxes</p>';return;}
+ btn.disabled=true;btn.textContent='Checking…';
+ out.innerHTML='<p class="text-sm text-gray-400">Checking '+TLD_LIST.length+' extensions for <b class="text-white">'+esc(kw)+'</b>… <span id="tldProg">0</span>/'+TLD_LIST.length+'</p>';
+ var results={},done=0,queue=TLD_LIST.slice();
+ function dns(name,type){return fetch('https://dns.google/resolve?name='+encodeURIComponent(name)+'&type='+type).then(function(r){return r.json();});}
+ function worker(){
+  if(!queue.length)return Promise.resolve();
+  var tld=queue.shift(),name=kw+'.'+tld;
+  return dns(name,'NS').then(function(j){
+    if(j.Status===3||!(j.Answer&&j.Answer.length)){results[tld]='available';return;}
+    return dns(name,'A').then(function(j2){
+      var hasA=j2.Answer&&j2.Answer.some(function(a){return a.type===1;});
+      results[tld]=hasA?'developed':'taken';
+    }).catch(function(){results[tld]='taken';});
+  }).catch(function(){results[tld]='unknown';}).then(function(){
+    done++;var p=document.getElementById('tldProg');if(p)p.textContent=done;
+    return worker();
+  });
+ }
+ var workers=[];for(var i=0;i<16;i++)workers.push(worker());
+ Promise.all(workers).then(function(){
+  btn.disabled=false;btn.textContent='Count TLDs';
+  var taken=0,dev=0,avail=0;
+  TLD_LIST.forEach(function(t){if(results[t]==='developed'){taken++;dev++;}else if(results[t]==='taken')taken++;else if(results[t]==='available')avail++;});
+  var chips=TLD_LIST.map(function(t){
+    var s=results[t]||'unknown';
+    var cls=s==='developed'?'bg-emerald-950/80 text-emerald-300 border-emerald-500/40':s==='taken'?'bg-orange-950/80 text-orange-300 border-orange-500/40':s==='available'?'bg-gray-900 text-gray-500 border-gray-700':'bg-gray-900 text-gray-600 border-gray-800';
+    var label=s==='developed'?'●':s==='taken'?'◐':'○';
+    return '<span class="text-[11px] font-semibold px-2 py-1 rounded-md border '+cls+'" title="'+esc(kw)+'.'+t+' — '+s+'">.'+t+' '+label+'</span>';
+  }).join(' ');
+  out.innerHTML='<div class="grid grid-cols-3 gap-3 mb-4 text-center">'
+   +'<div class="rounded-2xl border border-orange-500/30 bg-orange-950/30 p-3"><div class="text-2xl font-extrabold text-white">'+taken+'</div><div class="text-[11px] text-gray-400">TLDs taken</div></div>'
+   +'<div class="rounded-2xl border border-emerald-500/30 bg-emerald-950/30 p-3"><div class="text-2xl font-extrabold text-white">'+dev+'</div><div class="text-[11px] text-gray-400">With website (est.)</div></div>'
+   +'<div class="rounded-2xl border border-gray-700 bg-gray-900/60 p-3"><div class="text-2xl font-extrabold text-white">'+avail+'</div><div class="text-[11px] text-gray-400">Likely available</div></div></div>'
+   +'<p class="text-xs text-gray-400 mb-3"><b class="text-white">'+esc(kw)+'</b> is taken in <b class="text-white">'+taken+' of '+TLD_LIST.length+'</b> checked extensions; '+dev+' resolve to a website. ● website &nbsp;◐ registered, no website &nbsp;○ likely available</p>'
+   +'<div class="flex flex-wrap gap-1.5">'+chips+'</div>'
+   +'<p class="text-[11px] text-gray-500 mt-3">Estimate via public DNS: a registered domain without DNS records may not be detected, and a parking page can count as a website. Always confirm availability at a registrar before buying.</p>';
+ }).catch(function(e){btn.disabled=false;btn.textContent='Count TLDs';out.innerHTML='<p class="text-sm text-orange-300">Check failed — please try again.</p>';});
+}
+
+[['genKeyword',genNames],['radioInput',radioTest],['aiWhat',aiNames],['whoisInput',whoisLookup],['tldInput',tldCount],['cmp1',compareDomains],['cmp2',compareDomains],['cmp3',compareDomains]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();pair[1]();}});});
 ['roiTeam','roiHours','roiCost','roiPct'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();roiCalc();}});});
 </script>
 <script src="assets/i18n.js"></script><script src="assets/offer.js"></script>
