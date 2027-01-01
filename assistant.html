@@ -358,8 +358,8 @@ function brandContext(q){
    return names.length?('App Store (iTunes Search): existing apps with the name "'+kw+'" in their title: '+names.join('; ')+'. Same-name apps = brand/trademark conflict risk to check.')
                       :('App Store (iTunes Search): no apps with the exact name "'+kw+'" in their title (cleaner brand space signal).');
   }).catch(function(){return '';}));
-  jobs.push(fetch('https://api.github.com/users/'+encodeURIComponent(kw)).then(function(r){
-   return r.status===200?('GitHub: handle "'+kw+'" is TAKEN (github.com/'+kw+').'):r.status===404?('GitHub: handle "'+kw+'" appears available (no user/org found; verify before promising).'):'';
+  jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/github?name='+encodeURIComponent(kw),{method:'GET'},4500).then(function(d){
+   return (d&&d.ok)?(d.taken?('GitHub: handle "'+kw+'" is TAKEN (github.com/'+kw+').'):('GitHub: handle "'+kw+'" appears available (no user/org found; verify before promising).')):'';
   }).catch(function(){return '';}));
   jobs.push(fetch('https://registry.npmjs.org/'+encodeURIComponent(kw)).then(function(r){
    return r.status===200?('npm: package name "'+kw+'" is TAKEN.'):r.status===404?('npm: package name "'+kw+'" appears available.'):'' ;
@@ -380,6 +380,12 @@ function brandContext(q){
   jobs.push(fetchJSON('https://tranco-list.eu/api/ranks/domain/'+encodeURIComponent(dm[0]),{method:'GET'},4500).then(function(d){
    return (d.ranks&&d.ranks.length)?('Tranco top-sites rank: #'+d.ranks[0].rank+' ('+d.ranks[0].date+') — established traffic signal.')
                                    :('Tranco: '+dm[0]+' not in global top-1M sites (no major traffic signal).');
+  }).catch(function(){return '';}));
+  jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/radar?domain='+encodeURIComponent(dm[0]),{method:'GET'},4500).then(function(d){
+   if(!d||!d.ok)return '';
+   if(d.rank)return 'Cloudflare Radar: ranked #'+d.rank+' globally (1.1.1.1 DNS popularity).';
+   if(d.bucket)return 'Cloudflare Radar: in the top '+d.bucket+' popularity bucket (1.1.1.1 DNS).';
+   return '';
   }).catch(function(){return '';}));
  }
  if(kw&&(conflict||/(قيّم|قيم|تقييم|evaluate|score|rate|رأيك)/i.test(q))){
