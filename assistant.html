@@ -271,9 +271,35 @@ function liveContext(q){
  if(dm)jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/lookup?domain='+encodeURIComponent(dm[0]),{method:'GET'},12000).then(function(d){return '\n\nLIVE DOMAIN LOOKUP (RDAP/DNS/Wayback/NameBio, cite sources, fetched '+d.fetchedAt+'): '+JSON.stringify(d).slice(0,2200);}).catch(function(){return '';}));
  if(/(أخبار|اخبار|news|شركات ناشئة|startup news|ترند|trend)/i.test(q))jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/news?q='+encodeURIComponent(/domain|دومين/i.test(q)?'domain names':'AI startup'),{method:'GET'},12000).then(function(d){return '\n\nLIVE NEWS from Hacker News (cite titles/dates): '+JSON.stringify(d.items).slice(0,1500);}).catch(function(){return '';}));
  if(/(شركة|company|startup|من هو|ما هي|what is|who is|ابحث|search|google|لينكد|linkedin)/i.test(q))jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/search?q='+encodeURIComponent(q.slice(0,100)),{method:'GET'},12000).then(function(d){return d.sources&&d.sources.length?'\n\nWEB SEARCH RESULTS (DuckDuckGo/Wikipedia, cite sources): '+JSON.stringify(d.sources).slice(0,1800):'';}).catch(function(){return '';}));
- jobs.push(marketContext(q));
+ jobs.push(marketContext(q));jobs.push(tldContext(q));
  return Promise.all(jobs).then(function(parts){return parts.join('');});
 }
+
+function tldContext(q){
+ if(!/(tld|امتداد|امتدادات|كم.*(مأخوذ|مسجل)|how many.*(taken|registered|extensions))/i.test(q))return Promise.resolve('');
+ var kw='';var m=q.match(/\bfor\s+([a-z0-9-]+)/i)||q.match(/لكلمة\s+([a-z0-9-]+)/i)||q.match(/كلمة\s+([a-z0-9-]+)/i)||q.match(/\b([a-z][a-z0-9-]{1,30})\.(?:com|net|org|io|ai|xyz)\b/i);
+ if(m)kw=m[1].toLowerCase();else{var words=q.toLowerCase().match(/\b[a-z][a-z0-9-]{2,30}\b/g)||[];var stop={how:1,many:1,tlds:1,tld:1,taken:1,registered:1,extensions:1,extension:1,for:1,the:1,word:1,keyword:1,what:1,about:1};for(var i=0;i<words.length;i++){if(!stop[words[i]]){kw=words[i];break;}}}
+ if(!kw)return Promise.resolve('');
+ var LIST="com net org io ai co app dev xyz me info biz tv cc us uk de fr es it nl ca au jp cn in br mx shop store online site tech agency digital cloud network systems solutions company business world today life live news blog media design studio pro top club space website art audio auto beauty bet bio blue build buzz cafe camera cards care cash center chat city cleaning clinic clothing codes coffee community computer consulting contact cool country credit dance date dating deals delivery dental diamonds direct directory discount dog domains earth eco education email energy engineer equipment estate events exchange expert express family fans farm fashion finance fish fit fitness flights flowers football forum foundation fun fund furniture gallery game games garden gifts glass global gold golf green group guide guru health help hockey holiday homes horse hospital host house icu industries ink institute insure international jewelry kitchen land lawyer legal lighting limited llc loan love ltd luxury management market marketing men mobi money movie name ninja one organic page paris partners parts party".split(" ");
+ var results={},queue=LIST.slice();
+ function dns(name,type){return fetch('https://dns.google/resolve?name='+encodeURIComponent(name)+'&type='+type).then(function(r){return r.json();});}
+ function worker(){
+  if(!queue.length)return Promise.resolve();
+  var tld=queue.shift(),name=kw+'.'+tld;
+  return dns(name,'NS').then(function(j){
+    if(j.Status===3||!(j.Answer&&j.Answer.length)){results[tld]='available';return;}
+    return dns(name,'A').then(function(j2){results[tld]=(j2.Answer&&j2.Answer.some(function(a){return a.type===1;}))?'developed':'taken';}).catch(function(){results[tld]='taken';});
+  }).catch(function(){results[tld]='unknown';}).then(worker);
+ }
+ var workers=[];for(var i=0;i<16;i++)workers.push(worker());
+ return Promise.all(workers).then(function(){
+  var dev=LIST.filter(function(t){return results[t]==='developed';});
+  var takenOnly=LIST.filter(function(t){return results[t]==='taken';});
+  var avail=LIST.filter(function(t){return results[t]==='available';});
+  return '\n\nLIVE TLD COUNT (public DNS via dns.google, checked '+LIST.length+' major extensions for keyword "'+kw+'"): taken '+(dev.length+takenOnly.length)+', with website (A record, estimate) '+dev.length+', likely available '+avail.length+'. Developed extensions: '+dev.map(function(t){return kw+'.'+t;}).join(', ')+'. Registered without website: '+takenOnly.map(function(t){return '.'+t;}).join(' ')+'. INSTRUCTIONS: Answer directly with these exact counts, list the developed ones, note it is a DNS estimate (parking pages may count as website; registered domains without DNS may be missed), and mention the free TLD Count Checker at https://2ools.site/tools.html#tld-count . Do not invent other numbers.';
+ }).catch(function(){return '';});
+}
+
 function marketContext(q){
  if(!/(مبيعات|بيع|سوق|namebio|daily sales|market report|أخبار|اخبار|اليوم|sales today|recent sales|آخر المبيعات|احدث)/i.test(q))return Promise.resolve('');
  var kw='';var m=q.match(/keyword\s+([a-z0-9-]+)/i)||q.match(/كلمة\s+([a-z0-9-]+)/i);if(m)kw=m[1];else{var km=q.toLowerCase().match(/\b(ai|agent|agents|platform|platforms|crypto|rare|mexico|shop|cloud|data|health|pay|finance|travel|food|game|music|video|chat|bot|saas|web3)\b/);if(km)kw=km[1];}
