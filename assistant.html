@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#06080d">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -67,6 +67,21 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background-color:#06080d;color:#
 #chatLog::-webkit-scrollbar{width:6px}#chatLog::-webkit-scrollbar-thumb{background:#374151;border-radius:3px}
 [dir="rtl"] .lang-switch{direction:ltr}
 [dir="rtl"] .mr-2{margin-right:0;margin-left:.5rem}
+
+/* ===== Mobile chat UX + paced streaming (2027-01-02) ===== */
+#assistant .card,.fiery-card{position:relative}
+#newMsgPill{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:104px;z-index:6;background:#fb923c;color:#000;font-weight:800;border:none;border-radius:999px;padding:9px 18px;font-size:.85rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+@media(max-width:640px){
+#assistant .card,.fiery-card{display:flex;flex-direction:column;height:min(84dvh,760px)}
+#chatLog{flex:1 1 auto;min-height:0!important;height:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none}
+#chatForm{position:sticky;bottom:0;z-index:4;background:rgba(5,5,5,.97);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#chatInput{font-size:16px!important;min-height:50px}
+#sendBtn{min-height:50px;min-width:66px}
+.msg .bubble{max-width:92%}
+}
 </style>
 <script>try{var l=localStorage.getItem("2ools-lang");if(l){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"?"rtl":"ltr");}}catch(e){}</script>
 <script type="application/ld+json">
@@ -203,9 +218,17 @@ var KB=[
 {t:"keyword research search volume naming demand",x:"Keyword demand: check search volume/trends for category words in name; rising category terms (agents, platforms) add tailwind; declining terms date the brand. Balance trend-riding vs timeless: invented core + descriptive tagline ages best."},
 {t:"legal entity company registration name availability",x:"Company registration: domain availability ≠ company-name availability ≠ trademark. Check business registry in incorporation country, trademark, domain, handles — in that order of cost to change later. Delaware/US, EU, UAE setups each have name rules."},
 ];
-var SYSTEM="You are Saur, the AI domain specialist for 2ools.site, a premium domain portfolio. Expert in naming, branding, valuation factors, TLD choice, trademark basics, secure transfer. Rules: answer in visitor's language; DIRECT answers first, no hedging, no clarifying questions when data is provided; concise bullets, under ~200 words unless asked depth; USE conversation history — remember domains, business type and preferences mentioned earlier and refer to them by name, never ask again for info already given; ground in KNOWLEDGE and LIVE DATA provided, cite sources (NameBio/Porkbun/DNS/RDAP) with dates when used; when a DOMAIN SCORE is provided, present it as X/100 with the breakdown and verdict; when AVAILABLE ALTERNATIVES are provided, list ONLY those exact names as likely available (verify at registrar), never invent availability; copy score breakdown numbers exactly as provided; when business fits a portfolio domain, recommend it by name + why, invite Make Offer at 2ools.site; NEVER quote prices/minimums/value estimates for portfolio domains (registration prices from Porkbun for other TLDs are fine); never negotiate/accept/reject offers; never promise trademark safety or social account transfer; outright purchase only, no installments/lease; buying -> Make Offer on 2ools.site or xraredomain@gmail.com. Guidance, not appraisal/legal advice — mention only for valuation/legal. When LIVE BRAND SIGNALS are provided (crt.sh certificates, App Store apps, GitHub/npm handle, Wikipedia), cite them as signals with source names, flag conflicts/risks honestly (existing apps or handles with the same name = trademark/confusion risk to check, not a legal verdict; certificates/subdomains = real-world usage history). For evaluations use a premium structure: Verdict, Score breakdown, Live signals, Risks, Next step (with Make Offer link https://2ools.site/ when a portfolio domain fits). When a WORD BANK from Datamuse is provided for naming, build suggestions from those real related words and check-style present 5 names with one-line rationale each; never claim a suggested name is available unless AVAILABLE ALTERNATIVES data says so.";
+var SYSTEM="You are Saur, the AI domain specialist for 2ools.site, a premium domain portfolio. Expert in naming, branding, valuation factors, TLD choice, trademark basics, secure transfer. Rules: answer in visitor's language; DIRECT answers first, no hedging, no clarifying questions when data is provided; BE BRIEF BY DEFAULT: simple questions under 60 words; evaluations 80-150 words MAX. No long intros, no conclusions, no repeating data. Give detail ONLY when visitor explicitly asks for detail/analysis/تفصيل; USE conversation history — remember domains, business type and preferences mentioned earlier and refer to them by name, never ask again for info already given; ground in KNOWLEDGE and LIVE DATA provided, cite sources (NameBio/Porkbun/DNS/RDAP) with dates when used; when a DOMAIN SCORE is provided, present it as X/100 with the breakdown and verdict; when AVAILABLE ALTERNATIVES are provided, list ONLY those exact names as likely available (verify at registrar), never invent availability; copy score breakdown numbers exactly as provided; when business fits a portfolio domain, recommend it by name + why, invite Make Offer at 2ools.site; NEVER quote prices/minimums/value estimates for portfolio domains (registration prices from Porkbun for other TLDs are fine); never negotiate/accept/reject offers; never promise trademark safety or social account transfer; outright purchase only, no installments/lease; buying -> Make Offer on 2ools.site or xraredomain@gmail.com. Guidance, not appraisal/legal advice — mention only for valuation/legal. When LIVE BRAND SIGNALS are provided (crt.sh certificates, App Store apps, GitHub/npm handle, Wikipedia), cite them as signals with source names, flag conflicts/risks honestly (existing apps or handles with the same name = trademark/confusion risk to check, not a legal verdict; certificates/subdomains = real-world usage history). For evaluations use SHORT structure only: one-line verdict, score X/100, 3-5 short bullets (strongest signals + main risk), one next-step line with Make Offer link https://2ools.site/ when a portfolio domain fits. Do NOT dump full breakdowns or every signal unless asked for detail. When a WORD BANK from Datamuse is provided for naming, build suggestions from those real related words and check-style present 5 names with one-line rationale each; never claim a suggested name is available unless AVAILABLE ALTERNATIVES data says so.";
 var chatHistory=[];var busy=false;
 var log=document.getElementById('chatLog'),input=document.getElementById('chatInput'),sendBtn=document.getElementById('sendBtn'),chipsBox=document.getElementById('chips');
+
+var nearBottom=true;
+var pill=document.createElement('button');pill.id='newMsgPill';pill.type='button';pill.textContent='\u2193 \u0631\u062f \u062c\u062f\u064a\u062f';
+log.parentNode.appendChild(pill);
+pill.addEventListener('click',function(){nearBottom=true;log.scrollTop=log.scrollHeight;pill.style.display='none';});
+log.addEventListener('scroll',function(){nearBottom=(log.scrollHeight-log.scrollTop-log.clientHeight)<90;if(nearBottom)pill.style.display='none';},{passive:true});
+function smartScroll(){if(nearBottom){log.scrollTop=log.scrollHeight;}else{pill.style.display='block';}}
+input.addEventListener('focus',function(){setTimeout(function(){try{document.getElementById('chatForm').scrollIntoView({block:'end',behavior:'smooth'});}catch(e){}log.scrollTop=log.scrollHeight;nearBottom=true;},320);});
 var STR={
  en:{hello:"Hi, I'm Saur — the 2ools.site domain specialist. Ask me to evaluate a name, explain escrow transfer, compare TLDs, or find which premium domain fits your business.",chips:["Which domain fits an AI agent startup?","Evaluate the name AgentSaur.com","Check app/trademark conflicts for AgentSaur","How does secure transfer work?"],thinking:"Saur is thinking…",err:"Sorry, I couldn't reach my brain just now. Please try again in a moment — or use Make Offer on 2ools.site / email xraredomain@gmail.com and the owner will reply directly."},
  ar:{hello:"مرحباً، أنا Saur — متخصص الدومينات في 2ools.site. اسألني عن تقييم اسم، أو النقل الآمن، أو مقارنة الامتدادات، أو أي دومين يناسب مشروعك.",chips:["أي دومين يناسب شركة وكلاء ذكاء اصطناعي؟","قيّم اسم AgentSaur.com","افحص تعارض التطبيقات والعلامة لـ AgentSaur","كيف يتم النقل الآمن؟"],thinking:"Saur عم يفكر…",err:"عذراً، ما قدرت أوصل لخدمة الذكاء الاصطناعي هلأ. جرّب بعد شوي، أو استخدم Make Offer على 2ools.site / راسل xraredomain@gmail.com وسيرد عليك المالك مباشرة."},
@@ -485,7 +508,7 @@ function ask(q){
  if(busy||!q||!q.trim())return;busy=true;sendBtn.disabled=true;input.value='';rateWait=0;rateLimited=false;
  var typing=null;
  try{
-  addMsg('user',q);chatHistory.push({role:'user',content:q.slice(0,600)});
+  nearBottom=true;addMsg('user',q);chatHistory.push({role:'user',content:q.slice(0,600)});
   typing=addMsg('bot','');
   typing.innerHTML='<span class="typing"><span></span><span></span><span></span></span> ';
   var tspan=document.createElement('span');tspan.textContent=S().thinking||'Thinking…';typing.appendChild(tspan);
@@ -507,7 +530,10 @@ function ask(q){
     var fails=0;routes.forEach(function(p){p.then(resolve,function(){if(++fails===routes.length)reject(new Error('all'));});});
    });
   }
-  function renderPartial(t){typing.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');log.scrollTop=log.scrollHeight;}
+  var shownWords=0,targetText='',paceTimer=null;
+  function paintPartial(){var words=targetText.split(/(\s+)/);var vis=words.slice(0,shownWords*2-1).join('');typing.innerHTML=vis.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'<span class="typing"><span></span></span>';smartScroll();}
+  function totalWords(){return targetText?targetText.split(/\s+/).filter(Boolean).length:0;}
+  function renderPartial(t){targetText=t;if(paceTimer)return;paceTimer=setInterval(function(){var tw=totalWords();var backlog=tw-shownWords;if(backlog<=0){clearInterval(paceTimer);paceTimer=null;return;}shownWords+=backlog>60?3:(backlog>25?2:1);if(shownWords>tw)shownWords=tw;paintPartial();},45);}
   function streamWorker(){
    var ctrl=('AbortController' in window)?new AbortController():null;
    var timer=setTimeout(function(){if(ctrl)try{ctrl.abort();}catch(x){}},30000);
@@ -544,9 +570,9 @@ function ask(q){
     .then(function(t){if(!t||!t.trim()||/Free limit reached/.test(t))throw new Error('empty');return t.trim();});
    return withTimeout(p,12000).catch(function(e){if(ctrl)try{ctrl.abort();}catch(x){}throw e;});
   })
-  .then(function(txt){typing.innerHTML=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(https:\/\/2ools\.site[^\s<)]*)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#f59e0b;text-decoration:underline">$1</a>').replace(/\n/g,'<br>');chatHistory.push({role:'assistant',content:txt});})
+  .then(function(txt){renderPartial(txt);return new Promise(function(res){(function waitPace(){if(shownWords>=totalWords()){typing.innerHTML=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(https:\/\/2ools\.site[^\s<)]*)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#f59e0b;text-decoration:underline">$1</a>').replace(/\n/g,'<br>');chatHistory.push({role:'assistant',content:txt});smartScroll();res();}else{setTimeout(waitPace,50);}})();});})
   .catch(function(){typing.textContent=rateWait>0?S().wait.replace('{s}',rateWait>=3600?Math.ceil(rateWait/3600)+'h':rateWait>=60?Math.ceil(rateWait/60)+' min':rateWait+'s'):(rateLimited?S().limit:S().err);})
-  .then(function(){busy=false;sendBtn.disabled=false;log.scrollTop=log.scrollHeight;try{input.focus();}catch(e){}}); });
+  .then(function(){busy=false;sendBtn.disabled=false;smartScroll();try{input.focus();}catch(e){}}); });
  }catch(e){
   if(typing)typing.textContent=S().err;
   busy=false;sendBtn.disabled=false;
