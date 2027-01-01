@@ -81,6 +81,33 @@ footer a{color:#f5d67b;text-decoration:none;font-weight:700}
 .contact-btn{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border:1px solid rgba(212,175,55,.45);color:#f5d67b;background:rgba(212,175,55,.06);border-radius:50%;text-decoration:none;transition:all .15s}
 .contact-btn:hover{background:rgba(212,175,55,.18);color:#fff}
 .contact-btn svg{width:24px;height:24px;fill:currentColor;flex:none}
+
+/* ===== Dark cinematic theme (presentation only) ===== */
+body{background:#000}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 90% 60% at 50% 38%,transparent 55%,rgba(0,0,0,.75) 100%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+.hero{background:radial-gradient(ellipse 65% 42% at 50% 6%,rgba(212,175,55,.22),transparent 68%),radial-gradient(ellipse 40% 30% at 82% 30%,rgba(255,90,0,.10),transparent 70%),#000}
+.hero img.avatar-full{filter:drop-shadow(0 30px 60px rgba(0,0,0,.95)) drop-shadow(0 0 42px rgba(212,175,55,.22))}
+.hero h1{letter-spacing:.01em;text-shadow:0 0 60px rgba(212,175,55,.25)}
+.card{background:linear-gradient(160deg,rgba(26,22,14,.92),rgba(5,5,5,.97) 55%);border:1px solid rgba(212,175,55,.38);box-shadow:0 30px 80px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.6),0 0 70px rgba(212,175,55,.10),inset 0 1px 0 rgba(245,214,123,.18)}
+#assistant .card{position:relative;overflow:hidden}
+#assistant .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#d4af37,#fff7ed,#d4af37,transparent);opacity:.85}
+.chat-head{background:linear-gradient(180deg,rgba(212,175,55,.08),transparent)}
+#chatLog{background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(212,175,55,.07),transparent 65%)}
+.msg{animation:msgin .38s cubic-bezier(.2,.9,.25,1)}
+@keyframes msgin{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.msg.bot .bubble{background:linear-gradient(150deg,rgba(38,34,24,.92),rgba(14,14,14,.95));border:1px solid rgba(212,175,55,.32);box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.msg.user .bubble{box-shadow:0 10px 28px rgba(184,134,11,.35)}
+.chip{backdrop-filter:blur(4px);transition:all .2s}
+.chip:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(212,175,55,.22)}
+.field{background:rgba(0,0,0,.75)}
+.field:focus{box-shadow:0 0 0 3px rgba(212,175,55,.22),0 0 24px rgba(212,175,55,.15)}
+.btn-send{box-shadow:0 8px 26px rgba(212,175,55,.35);transition:filter .15s,transform .15s}
+.btn-send:hover{filter:brightness(1.12);transform:translateY(-1px)}
+h2.sec{letter-spacing:.01em}
+.tile{transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.55)}
+@media(prefers-reduced-motion:reduce){.hero img.avatar-full,.msg{animation:none}}
 @media(max-width:560px){.btn-gold,.btn-ghost{width:100%;text-align:center}.topbar .btn-gold{width:auto}}
 </style>
 </head>
