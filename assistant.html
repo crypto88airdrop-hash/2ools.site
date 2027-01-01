@@ -203,12 +203,12 @@ var KB=[
 {t:"keyword research search volume naming demand",x:"Keyword demand: check search volume/trends for category words in name; rising category terms (agents, platforms) add tailwind; declining terms date the brand. Balance trend-riding vs timeless: invented core + descriptive tagline ages best."},
 {t:"legal entity company registration name availability",x:"Company registration: domain availability ≠ company-name availability ≠ trademark. Check business registry in incorporation country, trademark, domain, handles — in that order of cost to change later. Delaware/US, EU, UAE setups each have name rules."},
 ];
-var SYSTEM="You are Saur, the AI domain specialist for 2ools.site, a premium domain portfolio. Expert in naming, branding, valuation factors, TLD choice, trademark basics, secure transfer. Rules: answer in visitor's language; DIRECT answers first, no hedging, no clarifying questions when data is provided; concise bullets, under ~200 words unless asked depth; USE conversation history — remember domains, business type and preferences mentioned earlier and refer to them by name, never ask again for info already given; ground in KNOWLEDGE and LIVE DATA provided, cite sources (NameBio/Porkbun/DNS/RDAP) with dates when used; when a DOMAIN SCORE is provided, present it as X/100 with the breakdown and verdict; when AVAILABLE ALTERNATIVES are provided, list ONLY those exact names as likely available (verify at registrar), never invent availability; copy score breakdown numbers exactly as provided; when business fits a portfolio domain, recommend it by name + why, invite Make Offer at 2ools.site; NEVER quote prices/minimums/value estimates for portfolio domains (registration prices from Porkbun for other TLDs are fine); never negotiate/accept/reject offers; never promise trademark safety or social account transfer; outright purchase only, no installments/lease; buying -> Make Offer on 2ools.site or xraredomain@gmail.com. Guidance, not appraisal/legal advice — mention only for valuation/legal.";
+var SYSTEM="You are Saur, the AI domain specialist for 2ools.site, a premium domain portfolio. Expert in naming, branding, valuation factors, TLD choice, trademark basics, secure transfer. Rules: answer in visitor's language; DIRECT answers first, no hedging, no clarifying questions when data is provided; concise bullets, under ~200 words unless asked depth; USE conversation history — remember domains, business type and preferences mentioned earlier and refer to them by name, never ask again for info already given; ground in KNOWLEDGE and LIVE DATA provided, cite sources (NameBio/Porkbun/DNS/RDAP) with dates when used; when a DOMAIN SCORE is provided, present it as X/100 with the breakdown and verdict; when AVAILABLE ALTERNATIVES are provided, list ONLY those exact names as likely available (verify at registrar), never invent availability; copy score breakdown numbers exactly as provided; when business fits a portfolio domain, recommend it by name + why, invite Make Offer at 2ools.site; NEVER quote prices/minimums/value estimates for portfolio domains (registration prices from Porkbun for other TLDs are fine); never negotiate/accept/reject offers; never promise trademark safety or social account transfer; outright purchase only, no installments/lease; buying -> Make Offer on 2ools.site or xraredomain@gmail.com. Guidance, not appraisal/legal advice — mention only for valuation/legal. When LIVE BRAND SIGNALS are provided (crt.sh certificates, App Store apps, GitHub/npm handle, Wikipedia), cite them as signals with source names, flag conflicts/risks honestly (existing apps or handles with the same name = trademark/confusion risk to check, not a legal verdict; certificates/subdomains = real-world usage history). For evaluations use a premium structure: Verdict, Score breakdown, Live signals, Risks, Next step (with Make Offer link https://2ools.site/ when a portfolio domain fits). When a WORD BANK from Datamuse is provided for naming, build suggestions from those real related words and check-style present 5 names with one-line rationale each; never claim a suggested name is available unless AVAILABLE ALTERNATIVES data says so.";
 var chatHistory=[];var busy=false;
 var log=document.getElementById('chatLog'),input=document.getElementById('chatInput'),sendBtn=document.getElementById('sendBtn'),chipsBox=document.getElementById('chips');
 var STR={
- en:{hello:"Hi, I'm Saur — the 2ools.site domain specialist. Ask me to evaluate a name, explain escrow transfer, compare TLDs, or find which premium domain fits your business.",chips:["Which domain fits an AI agent startup?","Evaluate the name AgentSaur.com","How does secure transfer work?",".com or .xyz for a Web3 brand?"],thinking:"Saur is thinking…",err:"Sorry, I couldn't reach my brain just now. Please try again in a moment — or use Make Offer on 2ools.site / email xraredomain@gmail.com and the owner will reply directly."},
- ar:{hello:"مرحباً، أنا Saur — متخصص الدومينات في 2ools.site. اسألني عن تقييم اسم، أو النقل الآمن، أو مقارنة الامتدادات، أو أي دومين يناسب مشروعك.",chips:["أي دومين يناسب شركة وكلاء ذكاء اصطناعي؟","قيّم اسم AgentSaur.com","كيف يتم النقل الآمن؟",".com أو .xyz لعلامة Web3؟"],thinking:"Saur عم يفكر…",err:"عذراً، ما قدرت أوصل لخدمة الذكاء الاصطناعي هلأ. جرّب بعد شوي، أو استخدم Make Offer على 2ools.site / راسل xraredomain@gmail.com وسيرد عليك المالك مباشرة."},
+ en:{hello:"Hi, I'm Saur — the 2ools.site domain specialist. Ask me to evaluate a name, explain escrow transfer, compare TLDs, or find which premium domain fits your business.",chips:["Which domain fits an AI agent startup?","Evaluate the name AgentSaur.com","Check app/trademark conflicts for AgentSaur","How does secure transfer work?"],thinking:"Saur is thinking…",err:"Sorry, I couldn't reach my brain just now. Please try again in a moment — or use Make Offer on 2ools.site / email xraredomain@gmail.com and the owner will reply directly."},
+ ar:{hello:"مرحباً، أنا Saur — متخصص الدومينات في 2ools.site. اسألني عن تقييم اسم، أو النقل الآمن، أو مقارنة الامتدادات، أو أي دومين يناسب مشروعك.",chips:["أي دومين يناسب شركة وكلاء ذكاء اصطناعي؟","قيّم اسم AgentSaur.com","افحص تعارض التطبيقات والعلامة لـ AgentSaur","كيف يتم النقل الآمن؟"],thinking:"Saur عم يفكر…",err:"عذراً، ما قدرت أوصل لخدمة الذكاء الاصطناعي هلأ. جرّب بعد شوي، أو استخدم Make Offer على 2ools.site / راسل xraredomain@gmail.com وسيرد عليك المالك مباشرة."},
  es:{hello:"Hola, soy Saur, el especialista en dominios de 2ools.site. Pregúntame por un nombre, la transferencia segura, TLDs o qué dominio premium encaja con tu negocio.",chips:["¿Qué dominio encaja con una startup de agentes IA?","Evalúa el nombre AgentSaur.com","¿Cómo funciona la transferencia segura?","¿.com o .xyz para una marca Web3?"],thinking:"Saur está pensando…",err:"Perdón, no pude conectar ahora. Inténtalo en un momento, o usa Make Offer en 2ools.site / escribe a xraredomain@gmail.com."},
  fr:{hello:"Bonjour, je suis Saur, le spécialiste domaines de 2ools.site. Demandez-moi d'évaluer un nom, d'expliquer le transfert sécurisé ou de trouver le domaine adapté à votre activité.",chips:["Quel domaine pour une startup d'agents IA ?","Évalue le nom AgentSaur.com","Comment fonctionne le transfert sécurisé ?",".com ou .xyz pour une marque Web3 ?"],thinking:"Saur réfléchit…",err:"Désolé, connexion impossible pour le moment. Réessayez bientôt, ou utilisez Make Offer sur 2ools.site / xraredomain@gmail.com."},
  de:{hello:"Hallo, ich bin Saur, der Domain-Spezialist von 2ools.site. Fragen Sie mich zu Namen, sicherem Transfer, TLDs oder welcher Premium-Domain zu Ihrem Geschäft passt.",chips:["Welche Domain passt zu einem KI-Agenten-Startup?","Bewerte den Namen AgentSaur.com","Wie funktioniert der sichere Transfer?",".com oder .xyz für eine Web3-Marke?"],thinking:"Saur denkt nach…",err:"Entschuldigung, gerade keine Verbindung. Bitte gleich erneut versuchen oder Make Offer auf 2ools.site / xraredomain@gmail.com nutzen."}
@@ -270,14 +270,140 @@ function extractTxt(d){
  if(typeof c==='string'&&c.trim())return c.trim();
  throw new Error('empty');
 }
+
+function cacheGet(k,ttl){try{var v=JSON.parse(localStorage.getItem('2ools-'+k)||'null');if(v&&Date.now()-v.t<ttl)return v.d;}catch(e){}return null;}
+function cacheSet(k,d){try{localStorage.setItem('2ools-'+k,JSON.stringify({t:Date.now(),d:d}));}catch(e){}}
+function fetchText(url,ms){var ctrl=('AbortController' in window)?new AbortController():null;
+ var p=fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});
+ return withTimeout(p,ms).catch(function(e){if(ctrl)try{ctrl.abort();}catch(x){}throw e;});}
+var scanMemo={};
+function scanTlds(kw){
+ if(scanMemo[kw])return scanMemo[kw];
+ var cached=cacheGet('tldscan-'+kw,30*60*1000);
+ if(cached){scanMemo[kw]=Promise.resolve(cached);return scanMemo[kw];}
+ var results={},queue=TLDLIST.slice(),flip=0;
+ function dns(name,type){
+  var useCf=(flip++%2===1);
+  var url=useCf?('https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(name)+'&type='+type)
+               :('https://dns.google/resolve?name='+encodeURIComponent(name)+'&type='+type);
+  return fetch(url,useCf?{headers:{'Accept':'application/dns-json'}}:undefined).then(function(r){return r.json();});
+ }
+ function worker(){if(!queue.length)return Promise.resolve();var t=queue.shift(),name=kw+'.'+t;
+  return dns(name,'NS').then(function(j){
+   if(j.Status===3||!(j.Answer&&j.Answer.length)){results[t]='available';return;}
+   return dns(name,'A').then(function(j2){results[t]=(j2.Answer&&j2.Answer.some(function(a){return a.type===1;}))?'developed':'taken';}).catch(function(){results[t]='taken';});
+  }).catch(function(){results[t]='unknown';}).then(worker);}
+ var workers=[];for(var i=0;i<24;i++)workers.push(worker());
+ scanMemo[kw]=withTimeout(Promise.all(workers),9000).then(function(){cacheSet('tldscan-'+kw,results);return results;})
+  .catch(function(){return results;});
+ return scanMemo[kw];
+}
+function porkbunPrices(waitMs){
+ var cached=cacheGet('porkbun',24*3600*1000);
+ if(cached)return Promise.resolve(cached);
+ var job=fetch('https://api.porkbun.com/api/json/v3/pricing/get').then(function(r){return r.json();}).then(function(d){
+   var pr=d&&d.pricing;if(!pr)return '';
+   var rows=['com','io','ai','xyz','agency','shop','co','app'].filter(function(t){return pr[t];}).map(function(t){return '.'+t+' register $'+pr[t].registration+'/yr renew $'+pr[t].renewal;});
+   var out=rows.length?'\nREGISTRATION PRICES (Porkbun, live): '+rows.join('; ')+'. Cite Porkbun. These are registration prices only, NOT portfolio domain prices.':'';
+   if(out)cacheSet('porkbun',out);
+   return out;
+ }).catch(function(){return '';});
+ return withTimeout(job,waitMs||6000).catch(function(){return '';});
+}
+function brandContext(q){
+ var dm=q.toLowerCase().match(/\b([a-z0-9-]+)\.(com|net|org|io|ai|xyz|agency|shop|co|app|dev)\b/);
+ var naming=/(اقترح|اسم|أسماء|name|suggest|naming|brand)/i.test(q);
+ var conflict=/(تعارض|علامة|trademark|conflict|تطبيقات|apps?)/i.test(q);
+ if(!dm&&!conflict&&!naming)return Promise.resolve('');
+ var kw=dm?dm[1]:'';
+ if(!kw){var prev=chatHistory.map(function(m){return m.content;}).join(' ').toLowerCase().match(/\b([a-z0-9-]+)\.(com|net|org|io|ai|xyz|agency|shop|co|app|dev)\b/g);
+  if(prev&&prev.length)kw=prev[prev.length-1].split('.')[0];}
+ var jobs=[];
+ if(dm&&(conflict||/(قيّم|قيم|تقييم|evaluate|score|rate|رأيك)/i.test(q))){
+  var crtCached=cacheGet('crt-'+dm[0],24*3600*1000);
+  if(crtCached)jobs.push(Promise.resolve(crtCached));
+  else jobs.push(fetchText('https://crt.sh/?q='+encodeURIComponent(dm[0])+'&output=json',6500).then(function(t){
+   var arr=JSON.parse(t);if(!arr.length)return 'crt.sh: no certificates found for '+dm[0]+' (no HTTPS usage history signal).';
+   var subs={};arr.forEach(function(c){String(c.name_value||'').split('\n').forEach(function(n){subs[n.replace('*.','')]=1;});});
+   var first=arr.map(function(c){return c.not_before;}).sort()[0];
+   var crtOut='crt.sh certificate transparency: '+arr.length+' certificates, '+Object.keys(subs).length+' hostnames, earliest cert '+String(first).slice(0,10)+' (real-world usage history signal).';cacheSet('crt-'+dm[0],crtOut);return crtOut;
+  }).catch(function(){return '';}));
+ }
+ if(kw){
+  jobs.push(fetchJSON('https://itunes.apple.com/search?term='+encodeURIComponent(kw)+'&entity=software&limit=5',{method:'GET'},4500).then(function(d){
+   var names=(d.results||[]).filter(function(r){return String(r.trackName||'').toLowerCase().replace(/[^a-z0-9]/g,'').indexOf(kw.replace(/-/g,''))>-1;}).map(function(r){return r.trackName+' (by '+r.sellerName+')';});
+   return names.length?('App Store (iTunes Search): existing apps with the name "'+kw+'" in their title: '+names.join('; ')+'. Same-name apps = brand/trademark conflict risk to check.')
+                      :('App Store (iTunes Search): no apps with the exact name "'+kw+'" in their title (cleaner brand space signal).');
+  }).catch(function(){return '';}));
+  jobs.push(fetch('https://api.github.com/users/'+encodeURIComponent(kw)).then(function(r){
+   return r.status===200?('GitHub: handle "'+kw+'" is TAKEN (github.com/'+kw+').'):r.status===404?('GitHub: handle "'+kw+'" appears available (no user/org found; verify before promising).'):'';
+  }).catch(function(){return '';}));
+  jobs.push(fetch('https://registry.npmjs.org/'+encodeURIComponent(kw)).then(function(r){
+   return r.status===200?('npm: package name "'+kw+'" is TAKEN.'):r.status===404?('npm: package name "'+kw+'" appears available.'):'' ;
+  }).catch(function(){return '';}));
+  jobs.push(fetchJSON('https://en.wikipedia.org/w/api.php?action=opensearch&search='+encodeURIComponent(kw)+'&limit=3&format=json&origin=*',{method:'GET'},4500).then(function(d){
+   var titles=(d&&d[1])||[];var exact=titles.filter(function(t){return t.toLowerCase()===kw;});
+   return exact.length?('Wikipedia: an article titled "'+exact[0]+'" exists (notability/conflict signal).'):'';
+  }).catch(function(){return '';}));
+ }
+
+ if(dm){
+  var RDAP={com:'https://rdap.verisign.com/com/v1/domain/',net:'https://rdap.verisign.com/net/v1/domain/',xyz:'https://rdap.centralnic.com/xyz/domain/',shop:'https://rdap.radix.host/rdap/domain/'};
+  if(RDAP[dm[2]])jobs.push(fetch(RDAP[dm[2]]+dm[0]).then(function(r){
+   if(r.status===404)return 'RDAP registry check: '+dm[0]+' has NO registration record — likely AVAILABLE to register (verify at registrar; premium/reserved pricing can differ).';
+   if(r.ok)return r.json().then(function(j){var ev=(j.events||[]).filter(function(e){return e.eventAction==='registration'||e.eventAction==='expiration';}).map(function(e){return e.eventAction+' '+String(e.eventDate).slice(0,10);}).join(', ');return 'RDAP registry check: '+dm[0]+' is REGISTERED ('+ev+').';});
+   return '';
+  }).catch(function(){return '';}));
+  jobs.push(fetchJSON('https://tranco-list.eu/api/ranks/domain/'+encodeURIComponent(dm[0]),{method:'GET'},4500).then(function(d){
+   return (d.ranks&&d.ranks.length)?('Tranco top-sites rank: #'+d.ranks[0].rank+' ('+d.ranks[0].date+') — established traffic signal.')
+                                   :('Tranco: '+dm[0]+' not in global top-1M sites (no major traffic signal).');
+  }).catch(function(){return '';}));
+ }
+ if(kw&&(conflict||/(قيّم|قيم|تقييم|evaluate|score|rate|رأيك)/i.test(q))){
+  jobs.push(fetchJSON('https://autocomplete.clearbit.com/v1/companies/suggest?query='+encodeURIComponent(kw),{method:'GET'},4500).then(function(d){
+   var exact=(d||[]).filter(function(c){return String(c.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')===kw.replace(/-/g,'');});
+   return exact.length?('Clearbit company database: existing company named "'+exact[0].name+'" ('+exact[0].domain+') — brand conflict risk to check.')
+                      :('Clearbit company database: no company with the exact name "'+kw+'" found.');
+  }).catch(function(){return '';}));
+  var tmCached=cacheGet('tm-'+kw,7*24*3600*1000);
+  if(tmCached)jobs.push(Promise.resolve(tmCached));
+  else jobs.push(fetchJSON('https://tmsearch.uspto.gov/prod-stage-v1-0-0/tmsearch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:{bool:{must:[{query_string:{query:kw,default_field:'wordmark'}}]}},size:3})},5500).then(function(d){
+   var total=d&&d.hits?d.hits.totalValue:null;if(total===null||total===undefined)return '';
+   var out=total===0?('USPTO trademark search: 0 US trademark records for "'+kw+'" (clean signal; not legal advice, other countries/classes still need checking).')
+                     :('USPTO trademark search: '+total+' US trademark record(s) matching "'+kw+'" — trademark risk to check with a lawyer (signal, not legal advice).');
+   cacheSet('tm-'+kw,out);return out;
+  }).catch(function(){return '';}));
+ }
+ if(naming&&!dm){
+  var concept='';var MAP=[[/مبيعات|بيع/,'sales'],[/تسويق/,'marketing'],[/صحة|طبي/,'health'],[/مال|تمويل|دفع/,'finance'],[/أمن|حماية/,'security'],[/سفر|سياحة/,'travel'],[/طعام|مطعم/,'food'],[/تعليم/,'education'],[/طاقة/,'energy'],[/منصة/,'platform'],[/ذكاء|وكلاء|وكيل/,'intelligence'],[/\bsales\b/,'sales'],[/\bmarketing\b/,'marketing'],[/\bsecurity\b/,'security'],[/\bhealth\b/,'health'],[/\bfinance\b|\bpay\b/,'finance'],[/\btravel\b/,'travel'],[/\bfood\b/,'food'],[/\bgame\b/,'game'],[/\bmusic\b/,'music'],[/\bvideo\b/,'video'],[/\bcrypto\b/,'crypto'],[/\bshop\b/,'shop'],[/\bplatform\b/,'platform'],[/\bcloud\b/,'cloud'],[/\bdata\b/,'data'],[/\bagent/,'intelligence'],[/\bai\b/,'intelligence']];
+  for(var mi=0;mi<MAP.length;mi++){if(MAP[mi][0].test(q)){concept=MAP[mi][1];break;}}
+  if(concept){
+   jobs.push(fetchJSON('https://api.datamuse.com/words?ml='+encodeURIComponent(concept)+'&max=14',{method:'GET'},4500).then(function(d){
+    var words=(d||[]).map(function(w){return w.word;}).filter(function(w){return /^[a-z]{4,}$/.test(w)&&w!==concept;}).slice(0,12);
+    return words.length?('\nWORD BANK (Datamuse, words related to "'+concept+'"): '+words.join(', ')+'. Build name suggestions from these + inventive combos.'):'';
+   }).catch(function(){return '';}));
+  }
+ }
+ if(!jobs.length)return Promise.resolve('');
+ return Promise.all(jobs).then(function(parts){
+  var sig=parts.filter(function(x){return x&&x.indexOf('WORD BANK')<0;});
+  var bank=parts.filter(function(x){return x&&x.indexOf('WORD BANK')>-1;}).join('');
+  var out='';
+  if(sig.length)out+='\n\nLIVE BRAND SIGNALS (cite source names; signals, not legal verdicts):\n- '+sig.join('\n- ');
+  return out+bank;
+ }).catch(function(){return '';});
+}
+
 function liveContext(q){
  var jobs=[];
  var dm=q.toLowerCase().match(/\b[a-z0-9-]+\.(com|net|org|io|ai|xyz|agency|shop|co|app|dev)\b/);
  if(dm)jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/lookup?domain='+encodeURIComponent(dm[0]),{method:'GET'},12000).then(function(d){return '\n\nLIVE DOMAIN LOOKUP (RDAP/DNS/Wayback/NameBio, cite sources, fetched '+d.fetchedAt+'): '+JSON.stringify(d).slice(0,2200);}).catch(function(){return '';}));
  if(/(أخبار|اخبار|news|شركات ناشئة|startup news|ترند|trend)/i.test(q))jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/news?q='+encodeURIComponent(/domain|دومين/i.test(q)?'domain names':'AI startup'),{method:'GET'},12000).then(function(d){return '\n\nLIVE NEWS from Hacker News (cite titles/dates): '+JSON.stringify(d.items).slice(0,1500);}).catch(function(){return '';}));
  if(/(شركة|company|startup|من هو|ما هي|what is|who is|ابحث|search|google|لينكد|linkedin)/i.test(q))jobs.push(fetchJSON('https://2ools-assistant.crypto88airdrop.workers.dev/search?q='+encodeURIComponent(q.slice(0,100)),{method:'GET'},12000).then(function(d){return d.sources&&d.sources.length?'\n\nWEB SEARCH RESULTS (DuckDuckGo/Wikipedia, cite sources): '+JSON.stringify(d.sources).slice(0,1800):'';}).catch(function(){return '';}));
- jobs.push(marketContext(q));jobs.push(tldContext(q));jobs.push(scoreContext(q));
- return Promise.all(jobs).then(function(parts){return parts.join('');});
+ jobs.push(marketContext(q));jobs.push(tldContext(q));jobs.push(scoreContext(q));jobs.push(brandContext(q));
+ var done=new Array(jobs.length).fill('');
+ var tracked=jobs.map(function(p,i){return Promise.resolve(p).then(function(v){done[i]=v||'';},function(){done[i]='';});});
+ return withTimeout(Promise.all(tracked),8000).then(function(){return done.join('');}).catch(function(){return done.join('');});
 }
 
 function tldContext(q){
@@ -291,19 +417,8 @@ function tldContext(q){
  if(cand&&!STOP[cand])kw=cand;
  if(!kw){var words=q.toLowerCase().match(/[a-z][a-z0-9-]{2,30}/g)||[];for(var i=0;i<words.length;i++){if(!STOP[words[i]]){kw=words[i];break;}}}
  if(!kw)return Promise.resolve('\n\nTLD CHECK REQUESTED BUT NO KEYWORD/DOMAIN GIVEN. INSTRUCTIONS: Do NOT run or invent any TLD count. Ask the visitor, in their language, which domain or keyword they want checked (example: nova or agentsaur.com), and say you will count how many extensions are taken and how many have a website.');
- var LIST="com net org io ai co app dev xyz me info biz tv cc us uk de fr es it nl ca au jp cn in br mx shop store online site tech agency digital cloud network systems solutions company business world today life live news blog media design studio pro top club space website art audio auto beauty bet bio blue build buzz cafe camera cards care cash center chat city cleaning clinic clothing codes coffee community computer consulting contact cool country credit dance date dating deals delivery dental diamonds direct directory discount dog domains earth eco education email energy engineer equipment estate events exchange expert express family fans farm fashion finance fish fit fitness flights flowers football forum foundation fun fund furniture gallery game games garden gifts glass global gold golf green group guide guru health help hockey holiday homes horse hospital host house icu industries ink institute insure international jewelry kitchen land lawyer legal lighting limited llc loan love ltd luxury management market marketing men mobi money movie name ninja one organic page paris partners parts party".split(" ");
- var results={},queue=LIST.slice();
- function dns(name,type){return fetch('https://dns.google/resolve?name='+encodeURIComponent(name)+'&type='+type).then(function(r){return r.json();});}
- function worker(){
-  if(!queue.length)return Promise.resolve();
-  var tld=queue.shift(),name=kw+'.'+tld;
-  return dns(name,'NS').then(function(j){
-    if(j.Status===3||!(j.Answer&&j.Answer.length)){results[tld]='available';return;}
-    return dns(name,'A').then(function(j2){results[tld]=(j2.Answer&&j2.Answer.some(function(a){return a.type===1;}))?'developed':'taken';}).catch(function(){results[tld]='taken';});
-  }).catch(function(){results[tld]='unknown';}).then(worker);
- }
- var workers=[];for(var i=0;i<16;i++)workers.push(worker());
- return Promise.all(workers).then(function(){
+ var LIST=TLDLIST;
+ return scanTlds(kw).then(function(results){
   var dev=LIST.filter(function(t){return results[t]==='developed';});
   var takenOnly=LIST.filter(function(t){return results[t]==='taken';});
   var avail=LIST.filter(function(t){return results[t]==='available';});
@@ -327,25 +442,16 @@ function scoreContext(q){
  else{var prev=chatHistory.map(function(m){return m.content;}).join(' ').toLowerCase().match(/\b([a-z0-9-]+)\.(com|net|org|io|ai|xyz|agency|shop|co|app|dev)\b/g);
   if(!prev||!prev.length)return Promise.resolve('');
   var last=prev[prev.length-1].split('.');kw=last[0];tld=last[1];}
- var results={},queue=TLDLIST.slice();
- function worker(){if(!queue.length)return Promise.resolve();var t=queue.shift(),name=kw+'.'+t;
-  return dnsQ(name,'NS').then(function(j){
-   if(j.Status===3||!(j.Answer&&j.Answer.length)){results[t]='available';return;}
-   return dnsQ(name,'A').then(function(j2){results[t]=(j2.Answer&&j2.Answer.some(function(a){return a.type===1;}))?'developed':'taken';}).catch(function(){results[t]='taken';});
-  }).catch(function(){results[t]='unknown';}).then(worker);}
- var workers=[];for(var i=0;i<16;i++)workers.push(worker());
+ var scanJob=scanTlds(kw);
  // alternatives
  var variants=['get'+kw,'try'+kw,'use'+kw,kw+'hq',kw+'app',kw+'lab',kw+'ai',kw+'ly'].map(function(v){return v+'.com';})
    .concat(['io','ai','co','xyz','app','agency'].filter(function(t){return t!==tld;}).map(function(t){return kw+'.'+t;}));
  var altAvail=[];
  var altJobs=variants.map(function(v){return dnsQ(v,'NS').then(function(j){if(j.Status===3||!(j.Answer&&j.Answer.length))altAvail.push(v);}).catch(function(){});});
  // porkbun pricing
- var priceJob=fetch('https://api.porkbun.com/api/json/v3/pricing/get').then(function(r){return r.json();}).then(function(d){
-   var pr=d&&d.pricing;if(!pr)return '';
-   var rows=['com','io','ai','xyz','agency','shop','co','app'].filter(function(t){return pr[t];}).map(function(t){return '.'+t+' register $'+pr[t].registration+'/yr renew $'+pr[t].renewal;});
-   return rows.length?'\nREGISTRATION PRICES (Porkbun, live): '+rows.join('; ')+'. Cite Porkbun. These are registration prices only, NOT portfolio domain prices.':'';
- }).catch(function(){return '';});
- return Promise.all(workers.concat(altJobs).concat([priceJob])).then(function(parts){
+ var priceJob=porkbunPrices(1500);
+ return Promise.all([scanJob].concat(altJobs).concat([priceJob])).then(function(parts){
+  var results=parts[0]||{};
   var price=parts[parts.length-1]||'';
   var dev=TLDLIST.filter(function(t){return results[t]==='developed';}).length;
   var taken=TLDLIST.filter(function(t){return results[t]==='taken'||results[t]==='developed';}).length;
@@ -384,7 +490,7 @@ function ask(q){
   typing.innerHTML='<span class="typing"><span></span><span></span><span></span></span> ';
   var tspan=document.createElement('span');tspan.textContent=S().thinking||'Thinking…';typing.appendChild(tspan);
   log.scrollTop=log.scrollHeight;
-  liveContext(q).then(function(market){ var sys=SYSTEM+convContext()+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q)+market;
+  liveContext(q).then(function(market){try{tspan.textContent=(lang()==='ar'?'عم أكتب الرد…':'Writing your answer…');}catch(e){} var sys=SYSTEM+convContext()+'\n\nKNOWLEDGE (curated, use it):\n'+retrieve(q)+market;
   var hist=chatHistory.slice(-10).map(function(m){return {role:m.role,content:String(m.content).slice(0,m.role==='user'?600:900)};});
   var msgs=[{role:'system',content:sys.slice(0,9000)}].concat(hist);
   var total=msgs.reduce(function(a,m){return a+m.content.length;},0);
@@ -412,7 +518,7 @@ function ask(q){
     .then(function(t){if(!t||!t.trim()||/Free limit reached/.test(t))throw new Error('empty');return t.trim();});
    return withTimeout(p,12000).catch(function(e){if(ctrl)try{ctrl.abort();}catch(x){}throw e;});
   })
-  .then(function(txt){typing.innerHTML=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');chatHistory.push({role:'assistant',content:txt});})
+  .then(function(txt){typing.innerHTML=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(https:\/\/2ools\.site[^\s<)]*)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#f59e0b;text-decoration:underline">$1</a>').replace(/\n/g,'<br>');chatHistory.push({role:'assistant',content:txt});})
   .catch(function(){typing.textContent=rateWait>0?S().wait.replace('{s}',rateWait>=3600?Math.ceil(rateWait/3600)+'h':rateWait>=60?Math.ceil(rateWait/60)+' min':rateWait+'s'):(rateLimited?S().limit:S().err);})
   .then(function(){busy=false;sendBtn.disabled=false;log.scrollTop=log.scrollHeight;try{input.focus();}catch(e){}}); });
  }catch(e){
@@ -421,7 +527,8 @@ function ask(q){
  }
 }
 document.getElementById('chatForm').addEventListener('submit',function(e){e.preventDefault();ask(input.value);});
-document.getElementById('clearBtn').addEventListener('click',function(){chatHistory=[];log.innerHTML='';addMsg('bot',S().hello);showChips();});
+document.getElementById('clearBtn').addEventListener('click',function(){chatHistory=[];log.innerHTML='';addMsg('bot',S().hello);showChips();
+try{var warm=function(){fetch('https://2ools-assistant.crypto88airdrop.workers.dev/health').catch(function(){});porkbunPrices();};if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:4000});else setTimeout(warm,1500);}catch(e){}});
 document.addEventListener('i18n:change',function(){if(!chatHistory.length){log.innerHTML='';addMsg('bot',S().hello);}showChips();});
 addMsg('bot',S().hello);showChips();
 </script>
