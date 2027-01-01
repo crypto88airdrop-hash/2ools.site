@@ -49,40 +49,12 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background-color:#06080d;color:#
 .btn-fire{background:linear-gradient(90deg,#ea580c,#d97706,#dc2626);color:#fff;font-weight:700;border-radius:.75rem;transition:all .2s}
 .btn-fire:hover{filter:brightness(1.15)}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
-.sim-logo{background:linear-gradient(135deg,#1a0e05,#2b1206);border:1px solid rgba(255,115,0,.35)}
-.sim-card{background:linear-gradient(120deg,#0d1420,#1c0f06);border:1px solid rgba(255,115,0,.3)}
-.sim-office{background:linear-gradient(180deg,#141a26 0%,#0a0d14 70%);border:1px solid #2a3348}
-.glow-sign{text-shadow:0 0 12px rgba(255,140,0,.9),0 0 34px rgba(255,69,0,.55)}
 
-/* --- brand simulator --- */
-.sim-mark{display:inline-block;line-height:0}.sim-mark-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 18px rgba(249,115,22,.35))}
-.sim-word-accent{background:linear-gradient(120deg,#ffb74d,#ff6d00 60%,#ff3d00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.sim-logo-glow{position:absolute;inset:auto -20% -55% -20%;height:80%;background:radial-gradient(circle,rgba(255,106,0,.28),transparent 70%);pointer-events:none}
-.sim-card-stripe{position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#f59e0b,#ea580c,#dc2626)}
-.sim-qr{display:grid;grid-template-columns:repeat(7,5px);gap:1.5px;padding:5px;background:#fff;border-radius:6px;line-height:0}
-.sim-qr span{width:5px;height:5px;background:#e5e7eb;border-radius:1px}.sim-qr span.on{background:#111827}
-.sim-appicon{border-radius:22%;box-shadow:0 14px 30px rgba(249,115,22,.4),inset 0 1px 0 rgba(255,255,255,.35)}
-.sim-appicon .sim-mark-svg{border-radius:22%}
-.sim-phone{width:104px;border:2px solid #374151;border-radius:20px;background:linear-gradient(165deg,#1e293b,#0b0f16 65%);padding:6px 8px 8px;box-shadow:0 16px 34px rgba(0,0,0,.55)}
-.sim-phone-notch{width:34px;height:5px;border-radius:3px;background:#030712;margin:0 auto 5px}
-.sim-phone-status{display:flex;justify-content:space-between;align-items:center;color:#e5e7eb;font-size:8px;font-weight:700;padding:0 2px 6px}
-.sim-phone-dots{display:flex;gap:2px}.sim-phone-dots i{width:4px;height:4px;border-radius:50%;background:#9ca3af;display:block}
-.sim-phone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 6px}
-.sim-dummy{display:block;width:100%;aspect-ratio:1;border-radius:26%;background:linear-gradient(145deg,#334155,#1f2937);opacity:.75}
-.sim-phone-brand{display:flex;flex-direction:column;align-items:center;gap:2px}
-.sim-phone-brand .sim-mark{width:100%;aspect-ratio:1}
-.sim-phone-brand em{font-style:normal;font-size:6.5px;font-weight:700;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sim-phone-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;padding:5px;border-radius:12px;background:rgba(255,255,255,.08)}
-.sim-office-wall{position:absolute;inset:0;background:linear-gradient(180deg,rgba(249,115,22,.10),transparent 45%),repeating-linear-gradient(90deg,transparent 0 46px,rgba(148,163,184,.07) 46px 47px)}
-.sim-sign-mark{filter:drop-shadow(0 0 14px rgba(255,140,0,.65))}
-.sim-desk{display:flex;gap:26px;margin-top:20px}
-.sim-desk span{display:block;width:52px;height:7px;border-radius:4px;background:linear-gradient(180deg,#3f4a5f,#1c2433);box-shadow:0 12px 18px rgba(0,0,0,.5)}
 /* --- RTL + mobile fixes --- */
 [dir="rtl"] .mr-2{margin-right:0;margin-left:.5rem}
 [dir="rtl"] .fa-chevron-right{transform:scaleX(-1)}
 [dir="rtl"] .lang-switch{direction:ltr}
 [dir="rtl"] input[type="number"],[dir="rtl"] input[type="email"]{direction:ltr;text-align:right}
-@media (max-width:480px){.sim-phone{display:none}}
 </style>
 <script>try{var l=localStorage.getItem("2ools-lang");if(l){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"?"rtl":"ltr");}}catch(e){}</script><script type="application/ld+json">
 {

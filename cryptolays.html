@@ -49,40 +49,12 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background-color:#06080d;color:#
 .btn-fire{background:linear-gradient(90deg,#ea580c,#d97706,#dc2626);color:#fff;font-weight:700;border-radius:.75rem;transition:all .2s}
 .btn-fire:hover{filter:brightness(1.15)}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
-.sim-logo{background:linear-gradient(135deg,#1a0e05,#2b1206);border:1px solid rgba(255,115,0,.35)}
-.sim-card{background:linear-gradient(120deg,#0d1420,#1c0f06);border:1px solid rgba(255,115,0,.3)}
-.sim-office{background:linear-gradient(180deg,#141a26 0%,#0a0d14 70%);border:1px solid #2a3348}
-.glow-sign{text-shadow:0 0 12px rgba(255,140,0,.9),0 0 34px rgba(255,69,0,.55)}
 
-/* --- brand simulator --- */
-.sim-mark{display:inline-block;line-height:0}.sim-mark-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 18px rgba(249,115,22,.35))}
-.sim-word-accent{background:linear-gradient(120deg,#ffb74d,#ff6d00 60%,#ff3d00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.sim-logo-glow{position:absolute;inset:auto -20% -55% -20%;height:80%;background:radial-gradient(circle,rgba(255,106,0,.28),transparent 70%);pointer-events:none}
-.sim-card-stripe{position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#f59e0b,#ea580c,#dc2626)}
-.sim-qr{display:grid;grid-template-columns:repeat(7,5px);gap:1.5px;padding:5px;background:#fff;border-radius:6px;line-height:0}
-.sim-qr span{width:5px;height:5px;background:#e5e7eb;border-radius:1px}.sim-qr span.on{background:#111827}
-.sim-appicon{border-radius:22%;box-shadow:0 14px 30px rgba(249,115,22,.4),inset 0 1px 0 rgba(255,255,255,.35)}
-.sim-appicon .sim-mark-svg{border-radius:22%}
-.sim-phone{width:104px;border:2px solid #374151;border-radius:20px;background:linear-gradient(165deg,#1e293b,#0b0f16 65%);padding:6px 8px 8px;box-shadow:0 16px 34px rgba(0,0,0,.55)}
-.sim-phone-notch{width:34px;height:5px;border-radius:3px;background:#030712;margin:0 auto 5px}
-.sim-phone-status{display:flex;justify-content:space-between;align-items:center;color:#e5e7eb;font-size:8px;font-weight:700;padding:0 2px 6px}
-.sim-phone-dots{display:flex;gap:2px}.sim-phone-dots i{width:4px;height:4px;border-radius:50%;background:#9ca3af;display:block}
-.sim-phone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 6px}
-.sim-dummy{display:block;width:100%;aspect-ratio:1;border-radius:26%;background:linear-gradient(145deg,#334155,#1f2937);opacity:.75}
-.sim-phone-brand{display:flex;flex-direction:column;align-items:center;gap:2px}
-.sim-phone-brand .sim-mark{width:100%;aspect-ratio:1}
-.sim-phone-brand em{font-style:normal;font-size:6.5px;font-weight:700;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sim-phone-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;padding:5px;border-radius:12px;background:rgba(255,255,255,.08)}
-.sim-office-wall{position:absolute;inset:0;background:linear-gradient(180deg,rgba(249,115,22,.10),transparent 45%),repeating-linear-gradient(90deg,transparent 0 46px,rgba(148,163,184,.07) 46px 47px)}
-.sim-sign-mark{filter:drop-shadow(0 0 14px rgba(255,140,0,.65))}
-.sim-desk{display:flex;gap:26px;margin-top:20px}
-.sim-desk span{display:block;width:52px;height:7px;border-radius:4px;background:linear-gradient(180deg,#3f4a5f,#1c2433);box-shadow:0 12px 18px rgba(0,0,0,.5)}
 /* --- RTL + mobile fixes --- */
 [dir="rtl"] .mr-2{margin-right:0;margin-left:.5rem}
 [dir="rtl"] .fa-chevron-right{transform:scaleX(-1)}
 [dir="rtl"] .lang-switch{direction:ltr}
 [dir="rtl"] input[type="number"],[dir="rtl"] input[type="email"]{direction:ltr;text-align:right}
-@media (max-width:480px){.sim-phone{display:none}}
 </style>
 <script>try{var l=localStorage.getItem("2ools-lang");if(l){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"?"rtl":"ltr");}}catch(e){}</script><script type="application/ld+json">
 {
@@ -171,80 +143,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </div>
 </section>
 
-<section class="mb-4">
-<h2 class="domain-font text-2xl font-extrabold text-center mb-2">See CryptoLays.xyz as your brand</h2>
-<p class="text-center text-sm text-gray-400 mb-6" data-i18n="live_preview">Live preview as a logo, business card, app icon and office sign.</p>
-<div class="fiery-card rounded-2xl p-5 sm:p-6">
-<div class="grid sm:grid-cols-2 gap-3 mb-5">
-<div><label class="lbl" data-i18n="pick_domain">Pick a domain</label><select id="simSelect" class="field"><option value="AgentSaur.com">AgentSaur.com</option><option value="Platforms.agency">Platforms.agency</option><option value="RarePle.com">RarePle.com</option><option value="MexAI.xyz">MexAI.xyz</option><option value="Tshi.shop">Tshi.shop</option><option value="CEIZ.xyz">CEIZ.xyz</option><option value="CExyz.xyz">CExyz.xyz</option><option value="CryptoLays.xyz" selected>CryptoLays.xyz</option></select></div>
-<div><label class="lbl" data-i18n="type_name">…or type any name</label><input id="simInput" type="text" class="field" placeholder="e.g. YourBrand.com" maxlength="40"></div>
-</div>
-<div class="grid sm:grid-cols-2 gap-4">
-<div class="sim-logo rounded-2xl p-6 flex flex-col items-center justify-center min-h-[170px] relative overflow-hidden">
-<div class="sim-logo-glow"></div>
-<div class="flex items-center gap-3 relative" dir="ltr">
-<div class="sim-mark w-14 h-14" data-sim-mark="mono"></div>
-<div class="text-left"><div class="domain-font font-black text-[26px] leading-none text-white" data-sim="wordmark">Agent<span class="sim-word-accent">Saur</span></div>
-<div class="text-[10px] tracking-[0.32em] uppercase text-orange-300/90 mt-1.5" data-sim="tagline">AI AGENTS, HUNTED DOWN</div></div>
-</div>
-<p class="text-[10px] text-gray-500 mt-4 relative">Logo lockup</p>
-</div>
-<div class="sim-card rounded-2xl p-5 min-h-[170px] relative overflow-hidden" dir="ltr">
-<div class="sim-card-stripe"></div>
-<div class="flex items-start justify-between gap-3 relative">
-<div class="flex items-center gap-2.5"><div class="sim-mark w-10 h-10" data-sim-mark=""></div>
-<div><div class="domain-font font-extrabold text-lg leading-none text-white" data-sim="wordmark">Agent<span class="sim-word-accent">Saur</span></div>
-<div class="text-[9px] tracking-[0.28em] uppercase text-orange-300/80 mt-1" data-sim="tagline">AI AGENTS, HUNTED DOWN</div></div></div>
-<div class="sim-qr" data-sim="qr" aria-hidden="true"></div>
-</div>
-<div class="relative mt-7">
-<div class="text-sm font-bold text-white" data-i18n="your_name_founder">Your Name • Founder</div>
-<div class="text-[11px] text-gray-400 mt-0.5"><span data-sim="email">hello@agentsaur.com</span> · <span class="text-orange-300" data-sim="domain">agentsaur.com</span></div>
-</div>
-<p class="text-[10px] text-gray-500 mt-3 relative">Business card</p>
-</div>
-<div class="rounded-2xl p-5 bg-gray-900/70 border border-gray-800 min-h-[170px]">
-<div class="flex items-center justify-center gap-6" dir="ltr">
-<div class="flex flex-col items-center gap-1.5">
-<div class="sim-mark sim-appicon w-[72px] h-[72px]" data-sim-mark="mono"></div>
-<div class="text-[11px] font-semibold text-gray-200 max-w-[84px] truncate" data-sim="app-label">AgentSaur</div>
-</div>
-<div class="sim-phone" aria-hidden="true">
-<div class="sim-phone-notch"></div>
-<div class="sim-phone-status"><span>9:41</span><span class="sim-phone-dots"><i></i><i></i><i></i></span></div>
-<div class="sim-phone-grid">
-<span class="sim-dummy"></span><span class="sim-dummy"></span><span class="sim-dummy"></span><span class="sim-dummy"></span>
-<span class="sim-dummy"></span><span class="sim-phone-brand"><span class="sim-mark" data-sim-mark=""></span><em data-sim="app-label">AgentSaur</em></span><span class="sim-dummy"></span><span class="sim-dummy"></span>
-<span class="sim-dummy"></span><span class="sim-dummy"></span><span class="sim-dummy"></span><span class="sim-dummy"></span>
-</div>
-<div class="sim-phone-dock"><span class="sim-dummy"></span><span class="sim-dummy"></span><span class="sim-dummy"></span><span class="sim-dummy"></span></div>
-</div>
-</div>
-<p class="text-center text-[10px] text-gray-500 mt-3">App icon &amp; phone home screen</p>
-</div>
-<div class="sim-office rounded-2xl min-h-[170px] relative overflow-hidden flex flex-col items-center justify-center px-5 pt-6 pb-4">
-<div class="sim-office-wall"></div>
-<div class="flex items-center gap-3 relative" dir="ltr">
-<div class="sim-mark w-11 h-11 sim-sign-mark" data-sim-mark=""></div>
-<div class="domain-font font-black text-2xl sm:text-3xl text-orange-100 glow-sign" data-sim="wordmark">Agent<span class="sim-word-accent">Saur</span></div>
-</div>
-<div class="sim-desk relative" aria-hidden="true"><span></span><span></span><span></span></div>
-<p class="text-[10px] text-gray-500 mt-2 relative">Office sign</p>
-</div>
-</div>
-<div class="flex flex-wrap items-center gap-2 mt-5">
-<span class="text-xs font-bold text-gray-400 mr-1">Logo style</span>
-<button type="button" data-sim-style="gradient" aria-pressed="true" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-orange-500 text-orange-300 bg-orange-600/10">Gradient</button>
-<button type="button" data-sim-style="minimal" aria-pressed="false" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-gray-700 text-gray-300 hover:border-orange-500/60">Minimal</button>
-<button type="button" data-sim-style="dark" aria-pressed="false" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-gray-700 text-gray-300 hover:border-orange-500/60">Dark</button>
-<button type="button" data-sim-style="badge" aria-pressed="false" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-gray-700 text-gray-300 hover:border-orange-500/60">Badge</button>
-<span class="flex-grow"></span>
-<button type="button" data-sim-download="svg" class="text-xs font-bold px-3 py-1.5 rounded-full border border-orange-500/50 text-orange-300 hover:bg-orange-600/10"><i class="fa-solid fa-download mr-1"></i>Download SVG</button>
-<button type="button" data-sim-download="png" class="text-xs font-bold px-3 py-1.5 rounded-full border border-orange-500/50 text-orange-300 hover:bg-orange-600/10"><i class="fa-solid fa-download mr-1"></i>Download PNG</button>
-</div>
-</div>
-<script src="assets/brand-simulator.js"></script>
-</section>
+
 
 <section class="mt-12">
 <h2 class="domain-font text-2xl sm:text-3xl font-extrabold text-center mb-2" data-i18n="how_buying">How buying works</h2>
