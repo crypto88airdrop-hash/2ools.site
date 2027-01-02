@@ -82,6 +82,25 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background-color:#06080d;color:#
 #sendBtn{min-height:50px;min-width:66px}
 .msg .bubble{max-width:92%}
 }
+
+/* ===== Fullscreen chat mode (2027-01-02): tap input/chat -> full screen, X exits ===== */
+#chatExpandBtn,#chatCloseBtn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(251,146,60,.65);color:rgba(251,146,60,.65);background:rgba(0,0,0,.45);font-size:19px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-inline-start:8px;-webkit-tap-highlight-color:transparent}
+#chatExpandBtn:hover,#chatCloseBtn:hover{background:rgba(251,146,60,.65);color:#000}
+#chatCloseBtn{display:none;font-size:22px}
+body.chat-fs{overflow:hidden!important}
+body.chat-fs #chatCloseBtn{display:flex}
+body.chat-fs #chatExpandBtn{display:none}
+body.chat-fs .chat-fs-card{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;z-index:9999!important;border-radius:0!important;margin:0!important;display:flex!important;flex-direction:column!important;background:#06080d!important;box-shadow:none!important}
+body.chat-fs .chat-fs-head{flex:none!important}
+body.chat-fs #chatLog{flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.chat-fs #chips{flex:none!important}
+body.chat-fs #chatForm{flex:none!important;position:sticky;bottom:0;z-index:4;background:#06080d;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+body.chat-fs #chatInput{font-size:16px!important;min-height:52px}
+body.chat-fs #sendBtn{min-height:52px;min-width:70px}
+body.chat-fs #newMsgPill{bottom:118px;z-index:10000}
+@media(min-width:900px){
+body.chat-fs .chat-fs-card{inset:24px!important;width:auto!important;height:auto!important;max-width:880px;margin:0 auto!important;border-radius:20px!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.78),0 30px 80px rgba(0,0,0,.85)!important}
+}
 </style>
 <script>try{var l=localStorage.getItem("2ools-lang");if(l){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"?"rtl":"ltr");}}catch(e){}</script>
 <script type="application/ld+json">
@@ -592,5 +611,71 @@ addMsg('bot',S().hello);showChips();
 </script>
 <script src="assets/i18n.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "456a310e01fe40a4bebc1b378246973b"}'></script>
+
+<script>
+/* Fullscreen chat: tap input or chat area -> full screen; X / Esc / Back exits.
+   Same DOM node, so the conversation is preserved in both directions. */
+(function(){
+var card=document.querySelector('.fiery-card');
+var input=document.getElementById('chatInput');
+var log=document.getElementById('chatLog');
+if(!card||!input||!log)return;
+card.classList.add('chat-fs-card');
+var head=card.firstElementChild;
+if(head)head.classList.add('chat-fs-head');
+function mkBtn(id,label,glyph){
+  var b=document.createElement('button');
+  b.id=id;b.type='button';b.setAttribute('aria-label',label);b.title=label;
+  b.textContent=glyph;return b;
+}
+var expandBtn=mkBtn('chatExpandBtn','Expand chat / تكبير المحادثة','\u2922');
+var closeBtn=mkBtn('chatCloseBtn','Close / إغلاق','\u2715');
+if(head){head.appendChild(expandBtn);head.appendChild(closeBtn);}
+var open=false,savedY=0,pushed=false;
+function fitViewport(){
+  if(!open)return;
+  var vv=window.visualViewport;
+  if(vv&&window.innerWidth<900){
+    card.style.height=vv.height+'px';
+    card.style.top=vv.offsetTop+'px';
+    card.style.bottom='auto';
+  }
+}
+function openFs(){
+  if(open)return;open=true;
+  savedY=window.scrollY||window.pageYOffset||0;
+  document.body.classList.add('chat-fs');
+  fitViewport();
+  try{history.pushState({chatFs:1},'');pushed=true;}catch(e){}
+  setTimeout(function(){log.scrollTop=log.scrollHeight;},60);
+}
+function closeFs(fromPop){
+  if(!open)return;open=false;
+  document.body.classList.remove('chat-fs');
+  card.style.height='';card.style.top='';card.style.bottom='';
+  try{input.blur();}catch(e){}
+  window.scrollTo(0,savedY);
+  if(pushed&&!fromPop){pushed=false;try{history.back();}catch(e){}}
+  else pushed=false;
+}
+expandBtn.addEventListener('click',function(){openFs();setTimeout(function(){try{input.focus();}catch(e){}},80);});
+closeBtn.addEventListener('click',function(){closeFs(false);});
+input.addEventListener('pointerdown',openFs);
+input.addEventListener('click',openFs);
+log.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('a,button,.chip'))return;
+  openFs();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&open)closeFs(false);
+});
+window.addEventListener('popstate',function(){if(open)closeFs(true);});
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',fitViewport);
+  window.visualViewport.addEventListener('scroll',fitViewport);
+}
+window.addEventListener('orientationchange',function(){setTimeout(fitViewport,150);});
+})();
+</script>
 </body>
 </html>
